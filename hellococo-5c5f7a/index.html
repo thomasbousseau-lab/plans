@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head of Customer Success — Mes 100 premiers jours chez HelloCoco · Thomas Bousseau</title>
+<style>
+  :root {
+    --ink: #16202e;
+    --muted: #5b6676;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5fbf;
+    --accent-soft: #e8f0fc;
+    --hyp: #8a5a00;
+    --hyp-soft: #fdf3dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+  .byline { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .fact .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .fact .v { font-size: 17px; font-weight: 600; margin: 2px 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .tag.hyp { background: var(--hyp-soft); color: var(--hyp); }
+  .legend { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .month { display: grid; grid-template-columns: 92px 1fr; gap: 16px; margin-bottom: 12px; break-inside: avoid; }
+  .month .num { font-weight: 700; color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .month .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 10px; }
+  .month .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .validate { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--hyp-soft); color: var(--hyp); font-size: 14px; }
+  .proof { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .note { border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    .month { grid-template-columns: 1fr; gap: 4px; }
+  }
+  /* composants communs */
+  :root { --head-bg: var(--ink); --head-fg: #ffffff; --head-accent: var(--accent); --btn-bg: var(--accent); --btn-fg: #ffffff;
+          --radius: 10px; --done-bg: var(--accent-soft); --check-bg: var(--hyp-soft); }
+  header.band { background: var(--head-bg); color: var(--head-fg); border-radius: var(--radius); padding: 30px 30px 26px; }
+  header.band .eyebrow { color: var(--head-accent); }
+  header.band .lede { color: var(--head-fg); opacity: .85; }
+  header.band .byline, header.band .byline a { color: var(--head-fg); opacity: .7; }
+  h1 em { font-style: normal; color: var(--head-accent); }
+  .card, .validate { border-radius: var(--radius); }
+  .card.tint { background: var(--accent-soft); border-color: transparent; }
+  .card.tint .k { color: var(--accent); font-weight: 700; }
+  .cta { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); border: 2px solid var(--btn-bg); font-weight: 600; font-size: 15px;
+         padding: 10px 20px; border-radius: var(--radius); text-decoration: none; margin: 16px 10px 0 0; }
+  .cta.ghost { background: transparent; color: var(--head-fg); border-color: var(--head-fg); }
+  .cta-block { text-align: center; padding: 26px 18px; background: var(--head-bg); border-color: var(--head-bg); color: var(--head-fg); }
+  .cta-block h3 { color: var(--head-fg); }
+  .cta-block p { max-width: 54ch; margin: 0 auto; opacity: .8; }
+  .note { border-left: 3px solid var(--btn-bg); background: var(--card); border-radius: 4px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .stats { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  .stat { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .n { font-size: 34px; line-height: 1.1; color: var(--ink); font-weight: 600; }
+  .stat .w { font-weight: 600; margin: 4px 0 2px; }
+  .stat .c { color: var(--muted); font-size: 13px; }
+  .stats.four { grid-template-columns: repeat(4, 1fr); }
+  .stats.four .stat .n { font-size: 30px; }
+  @media (max-width: 980px) { .stats.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .stats.four { grid-template-columns: 1fr; } }
+  .stat .delta { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: var(--btn-bg); color: var(--btn-fg); font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: 0; }
+  .stat .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 12.5px; color: var(--ink); }
+  .stat .flow span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .stat .flow i { font-style: normal; color: var(--muted); }
+  .mission { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 16px 18px; margin-top: 12px; }
+  .mission .label { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .mission .grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mission .card { background: var(--bg); border-color: transparent; padding: 12px 14px; }
+  .mission .card p { font-size: 13.5px; margin: 0; }
+  .mission .k2 { font-weight: 700; margin-bottom: 4px; }
+  .mission .after { color: var(--muted); margin: 10px 0 0; }
+  .ws { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; break-inside: avoid; }
+  .ws-head { background: var(--head-bg); color: var(--head-fg); padding: 14px 18px; }
+  summary.ws-head { display: block; cursor: pointer; list-style: none; position: relative; padding-right: 170px; }
+  summary.ws-head::-webkit-details-marker { display: none; }
+  .ws-head .ws-num { color: var(--head-accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .ws-head h3 { color: var(--head-fg); margin: 2px 0 4px; }
+  .ws-head p { margin: 0; opacity: .8; }
+  .ws-toggle { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600;
+               border: 1px solid var(--head-fg); border-radius: 99px; padding: 5px 12px; white-space: nowrap; opacity: .9; }
+  .ws-toggle::before { content: attr(data-closed); }
+  details[open] .ws-toggle::before { content: attr(data-open); }
+  .ws-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 14px 18px; }
+  .ws-cols .label { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .ws-cols p { margin: 0 0 8px; }
+  .ws-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .ws-foot > div { padding: 10px 18px; font-size: 14px; }
+  .ws-foot span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .ws-foot .done { background: var(--done-bg); }
+  .ws-foot .check { background: var(--check-bg); }
+  @media (max-width: 820px) { .stats { grid-template-columns: 1fr; } .mission .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .ws-cols, .ws-foot { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { summary.ws-head { padding-right: 18px; } .ws-toggle { position: static; display: inline-block; transform: none; margin-top: 8px; } }
+  @media (max-width: 480px) { .mission .grid { grid-template-columns: 1fr; } }
+  /* format court (2026-10-21) : vidéo, réalisations, chantiers à deux colonnes */
+  .video { margin-top: 16px; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 640px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: var(--head-bg); }
+  .video-frame iframe, .video-play, .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play { padding: 0; cursor: pointer; background: none; }
+  .video-play img { object-fit: cover; }
+  .video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%;
+                background: var(--btn-bg); color: var(--btn-fg); font-size: 28px; line-height: 74px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .video-frame.placeholder { display: flex; align-items: center; justify-content: center; color: var(--head-fg); opacity: .85; font-size: 14px; text-align: center; padding: 16px; }
+  .video-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .print-only { display: none; }
+  .proofs { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .proof-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .proof-card .proof-mission { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .proof-card .n { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+  .proof-card .w { font-weight: 600; margin: 4px 0 2px; }
+  .proof-card .c { color: var(--muted); font-size: 13px; }
+  .proof-card .x { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .franchise { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .ws-head .d100 { margin-top: 6px; opacity: 1; }
+  .ws-head .d100 b { color: var(--head-accent); }
+  .ws-cols.two { grid-template-columns: 1fr 1.4fr; }
+  ul.phased { list-style: none; padding-left: 0; } ul.phased li { margin-bottom: 6px; } ul.phased b { display: block; font-size: 12px; color: var(--accent); }
+  .ws-foot.one { grid-template-columns: 1fr; }
+  @media (max-width: 980px) { .proofs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .proofs { grid-template-columns: 1fr; } }
+  @page { size: A4; margin: 8mm 11mm; }
+  @media print {
+    body { background: #fff; font-size: 9px; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { padding: 0; max-width: none; }
+    h1 { font-size: 18px; margin: 2px 0 5px; }
+    h2 { font-size: 12px; margin: 8px 0 4px; break-after: avoid; }
+    h3 { font-size: 10.5px; margin: 0 0 3px; }
+    p { margin: 0 0 4px; }
+    li { margin-bottom: 1px; }
+    ul { padding-left: 13px; }
+    .eyebrow { font-size: 9px; }
+    .lede { font-size: 10.5px; max-width: none; }
+    .byline, .legend, footer { font-size: 8.5px; }
+    .byline { margin-top: 4px; } .legend { margin-bottom: 5px; }
+    .card { padding: 6px 9px; border-radius: 6px; break-inside: avoid; }
+    .grid { gap: 6px; grid-template-columns: repeat(3, 1fr); }
+    .grid[style] { margin-top: 7px !important; }
+    .card[style] { margin-top: 6px !important; }
+    .fact .k, .label, th, .month .label { font-size: 7.5px; margin-bottom: 1px; }
+    .fact .v { font-size: 10px; margin: 1px 0; }
+    .tag { font-size: 7.5px; padding: 0 5px; }
+    .month { grid-template-columns: 1fr; gap: 2px; margin-bottom: 7px; break-inside: avoid; }
+    .month .num { font-size: 8px; padding-top: 0; }
+    .month .cols { grid-template-columns: 1fr 1.15fr 0.85fr; gap: 9px; margin-top: 4px; }
+    .proof, .validate { font-size: 9px; margin-top: 4px; }
+    .validate { padding: 4px 8px; border-radius: 5px; }
+    table { font-size: 9px; } th, td { padding: 4px 6px; }
+    footer { margin-top: 10px; padding-top: 6px; }
+    /* format court */
+    .video-frame { max-width: 300px; } .video-icon { width: 34px; height: 34px; line-height: 34px; font-size: 13px; }
+    .video-frame.placeholder { font-size: 9px; }
+    .video-cap { font-size: 8.5px; } .print-only { display: inline; }
+    .proofs { gap: 6px; grid-template-columns: repeat(4, 1fr); }
+    .proof-card { padding: 5px 7px; border-top-width: 2px; break-inside: avoid; }
+    .proof-card .proof-mission { font-size: 7px; margin-bottom: 2px; } .proof-card .n { font-size: 14px; }
+    .proof-card .w { font-size: 8px; margin: 1px 0; } .proof-card .c, .proof-card .x { font-size: 7.5px; } .proof-card .x { margin-top: 3px; padding-top: 3px; }
+    .franchise { font-size: 8.5px; margin-top: 4px; }
+    /* composants communs */
+    header.band { padding: 12px 14px 10px; }
+    .cta { font-size: 9px; padding: 4px 10px; margin: 6px 6px 0 0; border-width: 1px; }
+    .cta-block { padding: 8px; }
+    .note { padding: 5px 9px; margin-top: 6px; }
+    .stats { gap: 6px; }
+    .stat { padding: 5px 7px; border-top-width: 2px; }
+    .stat .n { font-size: 15px; } .stat .w { font-size: 8px; margin: 1px 0; } .stat .c { font-size: 7.5px; }
+    .stats.four { grid-template-columns: repeat(4, 1fr); } .stats.four .stat .n { font-size: 14px; }
+    .stat .delta { font-size: 8px; padding: 0 5px; margin-left: 4px; } .stat .flow { font-size: 7px; gap: 2px 3px; margin-top: 3px; } .stat .flow span { padding: 0 3px; border-radius: 3px; }
+    .mission { padding: 6px 9px; margin-top: 6px; }
+    .mission .label { font-size: 7.5px; } .mission .card { padding: 5px 7px; } .mission .card p { font-size: 8.5px; }
+    .mission .after { margin-top: 4px; }
+    .ws-toggle { display: none; } summary.ws-head { padding-right: 9px; }
+    .ws { margin-bottom: 6px; }
+    .ws-head { padding: 5px 9px; } .ws-head .ws-num { font-size: 7.5px; } .ws-head h3 { margin: 0 0 1px; }
+    .ws-cols { gap: 9px; padding: 5px 9px; } .ws-cols .label, .ws-foot span { font-size: 7.5px; margin-bottom: 1px; } .ws-cols p { margin: 0 0 3px; }
+    .ws-foot > div { padding: 4px 9px; font-size: 9px; }
+    .sources { display: none; }
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+<script>if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://thomasbousseau.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0b1020; --muted: #4c4f74; --line: #e3e5f2; --bg: #f5f6fb; --card: #ffffff;
+          --accent: #6d42e8; --accent-soft: #efe9ff; --hyp: #0b1020; --hyp-soft: #e2f8f7;
+          --head-bg: #04060f; --head-fg: #eef2ff; --head-accent: #22c6c2; --btn-bg: #8b5cf6; --btn-fg: #ffffff;
+          --radius: 14px; --done-bg: #efe9ff; --check-bg: #e2f8f7; }
+  body { font-family: "DM Sans", "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, .proof-card .n, .fact .v { font-family: Poppins, "DM Sans", sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+  h1 { font-size: 34px; line-height: 1.15; } h2 { font-size: 24px; }
+  header.band { background: radial-gradient(circle at 85% 0%, rgba(139,92,246,.35), transparent 55%), #04060f; }
+  .ws-head { background: #0b1020; }
+  .cta { border-radius: 999px; font-weight: 700; background: linear-gradient(90deg, #22c6c2 0%, #8b5cf6 100%); border-color: transparent; }
+  .cta.ghost { background: transparent; border-color: var(--head-fg); }
+  .proof-card { border-top: 3px solid #8b5cf6; }
+  .tag { background: #efe9ff; color: #6d42e8; }
+  .tag.hyp { background: #e2f8f7; color: var(--ink); }
+  th { color: var(--ink); }
+  @media print { h1 { font-size: 18px; } h2 { font-size: 12px; } .cta { background: #8b5cf6; } }
+</style>
+</head>
+
+<body>
+<main>
+<header class="band">
+<div class="eyebrow">HelloCoco · Head of Customer Success</div>
+<h1>Mes 100 premiers jours : un Customer Success qui grandit <em>plus vite que l'équipe</em></h1>
+<p class="lede">Accompagner plusieurs centaines, puis plusieurs milliers de clients, sans faire grandir l'équipe au même rythme : c'est votre défi. J'ai dirigé un Customer Success SaaS B2B en comité de direction, et j'y ai mis en production des agents IA que j'ai construits moi-même : voici comment je m'y prendrais chez HelloCoco.</p>
+<p class="byline">Thomas Bousseau · thomas.bousseau@gmail.com · <a href="https://www.linkedin.com/in/thomasbousseau/">LinkedIn</a> · Novembre 2026</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-hellococo-haut" data-goatcounter-title="HelloCoco : rendez-vous (haut)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-hellococo-haut" data-goatcounter-title="HelloCoco : CV (haut)">Voir mon CV</a>
+</header>
+
+<p class="note"><strong>Avant de lire.</strong> Cette analyse repose sur des informations publiques : elle est incomplète, et je serais ravi d'en savoir plus pour la rendre plus précise.</p>
+
+<section class="video">
+<div class="video-frame" id="video-hellococo">
+<button type="button" class="video-play" aria-label="Lancer la vidéo" data-goatcounter-click="video-hellococo" data-goatcounter-title="HelloCoco : vidéo lancée"
+ onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/eQMkSicFfUs?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Vidéo de Thomas Bousseau';this.parentNode.replaceChildren(f);">
+<img src="https://i.ytimg.com/vi/eQMkSicFfUs/hqdefault.jpg" alt="Vidéo de Thomas Bousseau pour HelloCoco" loading="lazy">
+<span class="video-icon" aria-hidden="true">▶</span>
+</button>
+</div>
+<p class="video-cap">Mon plan en une minute. <span class="print-only">Vidéo : https://youtu.be/eQMkSicFfUs</span></p>
+</section>
+
+<h2>Ma lecture de HelloCoco</h2>
+<p class="legend"><span class="tag">public</span> information publiée ·
+<span class="tag hyp">mon hypothèse</span> à confirmer avec vous.</p>
+<div class="grid">
+<div class="card fact"><div class="k">L'enjeu</div><div class="v">De plus de 100 clients à plusieurs milliers : on ne peut plus accompagner chacun de la même façon</div><span class="tag">public</span></div><div class="card fact"><div class="k">Ce que vos clients disent</div><div class="v">4,8/5 et ClimatFilm qui triple son CA à trafic égal : ils saluent l'équipe qui « analyse, ajuste et améliore les performances dans le temps »</div><span class="tag">public</span></div><div class="card fact"><div class="k">Mon hypothèse</div><div class="v">La rétention se joue sur le délai avant les premiers leads, puis sur l'optimisation continue : pour tenir à plusieurs milliers de clients, il faudra en automatiser une partie</div><span class="tag hyp">mon hypothèse</span></div>
+</div>
+
+<h2>Le plan en trois chantiers</h2>
+<p class="legend">Cliquez sur un chantier pour voir le détail, phase par phase.</p>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-hellococo-1" data-goatcounter-title="HelloCoco : chantier 1"><span class="ws-num">Chantier 1</span><h3>Faire réussir chaque client, de l'onboarding au ROI</h3><p>La rétention se joue dès les premières semaines : un client qui voit vite ses premiers leads et rendez-vous reste, et achète davantage.</p><p class="d100"><b>Au jour 100 :</b> un onboarding standard, un délai jusqu'aux premiers résultats suivi, un Customer Health par client.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Le parcours d'un client, de la signature aux premiers leads.</li><li>Ce qui distingue les clients qui renouvellent de ceux qui partent.</li><li>Les cas comme ClimatFilm : ce qui a fait passer la transformation de 4 % à 10 %.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Suivre des onboardings ; mesurer le délai jusqu'aux premiers résultats ; écouter des clients.</li><li><b>Jours 31-60</b> Un onboarding standard ; un premier Customer Health ; des revues de performance bâties sur votre dashboard IA (intentions, freins, conversion).</li><li><b>Jours 61-100</b> Alertes de risque en place ; plays de renouvellement et d'expansion.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les indicateurs de ROI que vos clients regardent vraiment.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-hellococo-2" data-goatcounter-title="HelloCoco : chantier 2"><span class="ws-num">Chantier 2</span><h3>Industrialiser le Customer Success avec l'IA</h3><p>Le Customer Success d'un éditeur d'agents IA doit lui-même tourner avec des agents IA.</p><p class="d100"><b>Au jour 100 :</b> une segmentation high-touch, low-touch et tech-touch, du self-service, et les tâches répétées automatisées.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Le portefeuille par offre, de Smart à Master : taille, secteurs, effort d'accompagnement.</li><li>Le temps des équipes : ce qui est répété, ce qui crée de la valeur.</li><li>Les données disponibles pour le monitoring et l'alerting.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Segmenter le portefeuille : high-touch pour Master, tech-touch pour Smart et Boost, à valider ; recenser les tâches répétées.</li><li><b>Jours 31-60</b> Premiers parcours tech-touch et self-service ; premières automatisations avec vos propres agents.</li><li><b>Jours 61-100</b> Productivité et coût de service suivis chaque mois.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Le niveau d'accompagnement attendu par segment.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-hellococo-3" data-goatcounter-title="HelloCoco : chantier 3"><span class="ws-num">Chantier 3</span><h3>Construire l'équipe et le modèle international</h3><p>Une équipe qui grandit aussi vite que l'ambition, avec des process réplicables d'un marché à l'autre.</p><p class="d100"><b>Au jour 100 :</b> des rôles clairs entre CSM, Account Management, Operations et Tech, des routines, et un playbook réplicable.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les rôles et la charge de chaque personne.</li><li>Les clients apportés par votre programme partenaire, et qui les accompagne.</li><li>Les premiers marchés visés à l'international.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Rencontrer chaque personne ; clarifier qui fait quoi.</li><li><b>Jours 31-60</b> Routines managériales et KPI partagés ; remontée structurée vers le Produit.</li><li><b>Jours 61-100</b> Playbook CS réplicable ; plan de recrutement ; bilan chiffré et feuille de route à 12 mois.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Le calendrier de l'expansion internationale.</div></div>
+</details>
+
+<h2>Ce que j'ai déjà fait, au plus près de vos missions</h2>
+<div class="proofs"><div class="proof-card"><div class="proof-mission">Automatiser le CS grâce à l'IA</div><div class="n">−80 %</div><div class="w">de temps de préparation des bilans clients</div><div class="c">Groupe Figaro : workflow n8n et agent IA, conçus pour les CSM</div><div class="x">−3 ETP à volume constant chez Golden Bees, par l'automatisation des workflows</div></div><div class="proof-card"><div class="proof-mission">Agents IA et performance</div><div class="n">30 %</div><div class="w">des tickets automatisés par un chatbot</div><div class="c">Groupe Figaro : chatbot CVaden, dans la refonte du pôle Care</div><div class="x">Agents IA mis en production sur le support</div></div><div class="proof-card"><div class="proof-mission">Rétention et expansion</div><div class="n">−11 pts</div><div class="w">de churn en 12 mois (60 % → 49 %)</div><div class="c">Golden Bees : qualité de service et data-visualisation client</div><div class="x">Alertes qui détectaient les incidents avant la plainte du client, routées vers le bon CSM (Golden Bees)</div></div><div class="proof-card"><div class="proof-mission">Builder</div><div class="n">10 000</div><div class="w">utilisateurs pour Lila en septembre 2026</div><div class="c">Groupe Figaro : SaaS IA-native conçu et lancé avec 1 PO et 9 développeurs</div><div class="x">Voila Vinos : entreprise cofondée et dirigée 5 ans en Colombie</div></div></div>
+<p class="franchise"><strong>En toute franchise :</strong> je n'ai pas encore structuré un Customer Success sur plusieurs pays. Ce que j'apporte : je parle anglais et espagnol couramment, j'ai dirigé une entreprise cinq ans en Colombie, et j'ai déjà automatisé le travail de mes équipes avec des agents IA.</p>
+
+<h2>Ce que je ne sais pas encore</h2>
+<div class="card">
+<ul>
+<li>Comment se répartissent vos plus de 100 clients entre Smart, Boost, Power et Master ?</li>
+<li>Combien de temps s'écoule entre la signature et les premiers leads d'un client ?</li>
+<li>Quels marchés visez-vous en premier à l'international ?</li>
+</ul>
+</div>
+
+<div class="card cta-block" style="margin-top:24px">
+<h3>Confrontons ce plan à votre réalité</h3>
+<p>Vingt minutes suffisent pour me dire où je vois juste et où je me trompe.</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-hellococo-bas" data-goatcounter-title="HelloCoco : rendez-vous (bas)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-hellococo-bas" data-goatcounter-title="HelloCoco : CV (bas)">Voir mon CV</a>
+</div>
+
+<footer>
+<p>Thomas Bousseau · thomas.bousseau@gmail.com</p>
+<p class="sources">Sources publiques consultées le 4 novembre 2026 : offre HelloCoco · <a href="https://hellococo.io/fr/">hellococo.io</a> · <a href="https://hellococo.io/fr/usecase_climatfilm/">cas ClimatFilm</a> · <a href="https://hellococo.io/fr/coco-partner/">programme partenaire</a></p>
+</footer>
+</main>
+<script>window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});</script>
+</body>
+</html>
