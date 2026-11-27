@@ -289,7 +289,8 @@ html:not(.js) .annexe-tools{display:none}
 .acc > summary:hover{background:var(--accent-08);border-radius:var(--r-md)}
 .acc-b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--white);font-weight:800;display:flex;align-items:center;justify-content:center}
 .acc .det-inner{padding:0 var(--s4) var(--s4)}
-.acc-wide{max-width:1400px;margin:0 auto}
+.acc-wide{max-width:1100px;margin:0 auto}
+.acc-wide:has(details[open]){max-width:1400px}
 
 /* Architecture : couloirs */
 .arch h4{margin-bottom:4px}
@@ -938,15 +939,11 @@ li{margin-bottom:4px}
   <div class="wrap">
     <h2 class="sec-h" id="h-a"><span class="sec-n" aria-hidden="true">Annexe</span>Organisation technique cible</h2>
     <p class="intro">Deux agents mis en place puis testés en réel pendant les 100 jours, un troisième en prémices. Dans tous les cas, l’agent lit et propose ; une personne valide, décide et envoie.</p>
-    <div class="annexe-tools">
-      <button class="btn btn-solid" type="button" id="acc-open">Tout ouvrir</button>
-      <button class="btn" type="button" id="acc-close">Tout fermer</button>
-    </div>
   </div>
   <div class="wrap acc-wide">
 
     <details class="acc anim" id="annexe-a">
-      <summary><span class="acc-b" aria-hidden="true">A</span><span><span class="sum-t">A. Architecture : de la source au pilotage</span><span class="sum-s">7 étapes, de la source au pilotage</span></span><span class="chev" aria-hidden="true"></span></summary>
+      <summary><span class="acc-b" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="15" y="4" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 10v2h12v-2M12 12v3"/></svg></span><span><span class="sum-t">Architecture : de la source au pilotage</span><span class="sum-s">7 étapes, de la source au pilotage</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="det-body"><div class="det-inner arch">
         <figure aria-label="Architecture des deux agents, de la source au pilotage" style="margin:0">
           <h3>Fonctionnement des deux agents, de la source au pilotage</h3>
@@ -980,43 +977,6 @@ li{margin-bottom:4px}
     </details>
   </div>
   <div class="wrap">
-
-    <details class="acc anim" id="annexe-b">
-      <summary><span class="acc-b" aria-hidden="true">B</span><span><span class="sum-t">B. Les trois agents en un tableau</span><span class="sum-s">10 critères, 3 agents</span></span><span class="chev" aria-hidden="true"></span></summary>
-      <div class="det-body"><div class="det-inner">
-        <ul class="catleg" aria-label="Code couleur"><li class="cat-con"><span class="dot" aria-hidden="true"></span>Connaissances</li><li class="cat-res"><span class="dot" aria-hidden="true"></span>Résultat et mesure</li><li class="cat-liv"><span class="dot" aria-hidden="true"></span>Livrable</li></ul>
-        <table class="tbl agt">
-          <thead><tr><th scope="col">Critère</th><th scope="col" class="ag-1">Agent 1 · Pilotage</th><th scope="col" class="ag-2">Agent 2 · Conformité de la base client</th><th scope="col" class="ag-3">Agent 3 · Usage des outils (prémices)</th></tr></thead>
-          <tbody>
-<tr><th scope="row">Objet</th><td>Suivre une intégration en cours : prévu et réel, décisions, actions ouvertes</td><td>Reconstituer et contrôler la base client d’un cabinet avant migration</td><td>Suivre l’usage réel des outils, par cabinet : accès, activité, couverture, qualité, délai</td></tr>
-<tr class="cat-con"><th scope="row">Il lit</th><td>Fiches du blueprint ; transcriptions, mails, canaux Slack, état des outils (selon les accès)</td><td>Plan de facturation et export du cabinet ; règles Kerogo écrites ; catalogue produits ; échanges du cabinet (selon les accès)</td><td>Données d’usage des outils (Salesforce d’abord, autres à vérifier) ; jalons du blueprint du cabinet</td></tr>
-<tr class="cat-liv"><th scope="row">Il prépare</th><td>Un rapport quotidien : brouillons de toutes les relances (interne : équipe data, RH, autres équipes concernées ; externe : cabinets), propositions de mise à jour du blueprint en cours, ordres du jour, éléments retrouvés</td><td>Un rapport par cabinet : rapprochement vers 5 objets, cas ambigus, corrections à demander, lots prêts à migrer</td><td>Les cinq mesures chaque semaine (calculées sans IA), les signaux repérés, une à trois actions proposées</td></tr>
-<tr class="cat-liv"><th scope="row">Il l’adresse à</th><td>La personne responsable ; version allégée aux autres personnes concernées, après validation</td><td>L’équipe data</td><td>Moi seul au départ (suivi et alerte) ; ensuite la personne responsable</td></tr>
-<tr class="cat-val"><th scope="row">Qui valide</th><td>La personne responsable, qui décide et envoie</td><td>L’équipe data ; une personne envoie</td><td>La personne responsable, qui décide et envoie</td></tr>
-<tr class="cat-gf"><th scope="row">Ce qu’il ne fait pas</th><td>N’envoie aucune relance seul ; ne modifie pas le Playbook</td><td>Ne migre rien, n’écrit pas en production, n’envoie aucune demande seul</td><td>N’envoie aucune relance seul ; pas de suivi nominatif (à valider avec le juridique et les RH)</td></tr>
-<tr><th scope="row">Préalables</th><td>Transcriptions archivées ; accès aux outils ; accord DSI/DPO</td><td>Export réel ; règles écrites ; catalogue produits ; temps de l’équipe data</td><td>Données d’usage accessibles (à confirmer avec l’administrateur Salesforce) ; tableau d’usage minimal ; accord DSI/DPO</td></tr>
-<tr class="cat-liv"><th scope="row">Essai, puis test en réel</th><td>J31–60 : essai à blanc sur une intégration (rapport lu par moi seul) ; J61–100 : test en réel sur une intégration en cours, puis extension</td><td>Fin du 2e mois : essai sur une ancienne migration (à défaut : lecture seule sur la prochaine) ; fin du 3e mois : test en réel sur une migration en cours ; données anonymisées à défaut de cadre</td><td>Prémices en J61–100 : règles de signal écrites ; décision d’installer à la revue J100</td></tr>
-<tr class="cat-res"><th scope="row">Réussite si</th><td>Suivi allégé, écarts vus plus tôt, capitalisation</td><td>Il retrouve les anomalies relevées à la main</td><td>Les signaux repérés se confirment sur le terrain (critère à fixer ensemble)</td></tr>
-<tr class="cat-res"><th scope="row">Mesures</th><td>Temps relevé avant J30 (coordination, relances, point hebdomadaire), puis comparé au pilote</td><td>Part de lignes conformes ; temps de préparation d’une migration ; écarts à la réconciliation</td><td>Part de signaux confirmés ; délai entre un décrochage et l’action</td></tr>
-          </tbody>
-        </table>
-        <div class="agt-m">
-<div class="agt-card ag-1"><h3>Agent 1 · Pilotage</h3><dl><dt>Objet</dt><dd>Suivre une intégration en cours : prévu et réel, décisions, actions ouvertes</dd><dt class="cat-con">Il lit</dt><dd>Fiches du blueprint ; transcriptions, mails, canaux Slack, état des outils (selon les accès)</dd><dt class="cat-liv">Il prépare</dt><dd>Un rapport quotidien : brouillons de toutes les relances (interne : équipe data, RH, autres équipes concernées ; externe : cabinets), propositions de mise à jour du blueprint en cours, ordres du jour, éléments retrouvés</dd><dt class="cat-liv">Il l’adresse à</dt><dd>La personne responsable ; version allégée aux autres personnes concernées, après validation</dd><dt class="cat-val">Qui valide</dt><dd>La personne responsable, qui décide et envoie</dd><dt class="cat-gf">Ce qu’il ne fait pas</dt><dd>N’envoie aucune relance seul ; ne modifie pas le Playbook</dd><dt>Préalables</dt><dd>Transcriptions archivées ; accès aux outils ; accord DSI/DPO</dd><dt class="cat-liv">Essai, puis test en réel</dt><dd>J31–60 : essai à blanc sur une intégration (rapport lu par moi seul) ; J61–100 : test en réel sur une intégration en cours, puis extension</dd><dt class="cat-res">Réussite si</dt><dd>Suivi allégé, écarts vus plus tôt, capitalisation</dd><dt class="cat-res">Mesures</dt><dd>Temps relevé avant J30 (coordination, relances, point hebdomadaire), puis comparé au pilote</dd></dl></div>
-<div class="agt-card ag-2"><h3>Agent 2 · Conformité de la base client</h3><dl><dt>Objet</dt><dd>Reconstituer et contrôler la base client d’un cabinet avant migration</dd><dt class="cat-con">Il lit</dt><dd>Plan de facturation et export du cabinet ; règles Kerogo écrites ; catalogue produits ; échanges du cabinet (selon les accès)</dd><dt class="cat-liv">Il prépare</dt><dd>Un rapport par cabinet : rapprochement vers 5 objets, cas ambigus, corrections à demander, lots prêts à migrer</dd><dt class="cat-liv">Il l’adresse à</dt><dd>L’équipe data</dd><dt class="cat-val">Qui valide</dt><dd>L’équipe data ; une personne envoie</dd><dt class="cat-gf">Ce qu’il ne fait pas</dt><dd>Ne migre rien, n’écrit pas en production, n’envoie aucune demande seul</dd><dt>Préalables</dt><dd>Export réel ; règles écrites ; catalogue produits ; temps de l’équipe data</dd><dt class="cat-liv">Essai, puis test en réel</dt><dd>Fin du 2e mois : essai sur une ancienne migration (à défaut : lecture seule sur la prochaine) ; fin du 3e mois : test en réel sur une migration en cours ; données anonymisées à défaut de cadre</dd><dt class="cat-res">Réussite si</dt><dd>Il retrouve les anomalies relevées à la main</dd><dt class="cat-res">Mesures</dt><dd>Part de lignes conformes ; temps de préparation d’une migration ; écarts à la réconciliation</dd></dl></div>
-<div class="agt-card ag-3"><h3>Agent 3 · Usage des outils (prémices)</h3><dl><dt>Objet</dt><dd>Suivre l’usage réel des outils, par cabinet : accès, activité, couverture, qualité, délai</dd><dt class="cat-con">Il lit</dt><dd>Données d’usage des outils (Salesforce d’abord, autres à vérifier) ; jalons du blueprint du cabinet</dd><dt class="cat-liv">Il prépare</dt><dd>Les cinq mesures chaque semaine (calculées sans IA), les signaux repérés, une à trois actions proposées</dd><dt class="cat-liv">Il l’adresse à</dt><dd>Moi seul au départ (suivi et alerte) ; ensuite la personne responsable</dd><dt class="cat-val">Qui valide</dt><dd>La personne responsable, qui décide et envoie</dd><dt class="cat-gf">Ce qu’il ne fait pas</dt><dd>N’envoie aucune relance seul ; pas de suivi nominatif (à valider avec le juridique et les RH)</dd><dt>Préalables</dt><dd>Données d’usage accessibles (à confirmer avec l’administrateur Salesforce) ; tableau d’usage minimal ; accord DSI/DPO</dd><dt class="cat-liv">Essai, puis test en réel</dt><dd>Prémices en J61–100 : règles de signal écrites ; décision d’installer à la revue J100</dd><dt class="cat-res">Réussite si</dt><dd>Les signaux repérés se confirment sur le terrain (critère à fixer ensemble)</dd><dt class="cat-res">Mesures</dt><dd>Part de signaux confirmés ; délai entre un décrochage et l’action</dd></dl></div>
-        </div>
-      </div></div>
-    </details>
-    <details class="acc anim" id="annexe-c">
-      <summary><span class="acc-b" aria-hidden="true">C</span><span><span class="sum-t">C. Garde-fous communs</span><span class="sum-s">3 règles communes aux agents</span></span><span class="chev" aria-hidden="true"></span></summary>
-      <div class="det-body"><div class="det-inner">
-        <ul class="prose garde">
-          <li>les données RH et paie restent hors du périmètre des agents ;</li>
-          <li>l’IA prépare, l’humain valide et envoie ;</li>
-          <li>le cadre des données client, les accès et l’accord DSI/DPO sont confirmés rapidement.</li>
-        </ul>
-      </div></div>
-    </details>
   </div>
 </section>
 
