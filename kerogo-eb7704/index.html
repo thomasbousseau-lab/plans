@@ -412,6 +412,7 @@ h4{font-size:.95rem}
 .leviers{gap:10px}
 .levier{padding:16px 18px}
 .levier h3{font-size:1rem;margin-bottom:10px;gap:10px}
+.levier .prose li,.levier .prose p{max-width:none}
 .lev-n{width:26px;height:26px;font-size:.85rem;margin-top:-3px}
 li{margin-bottom:4px}
 .lbl{font-size:.72rem}
@@ -597,12 +598,12 @@ li{margin-bottom:4px}
     <a class="nav-brand" href="#haut">Plan à 100 jours</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">Sommaire</button>
     <ul id="nav-list">
-      <li><a href="#enjeu"><span class="n">1</span>L’enjeu</a></li>
-      <li><a href="#plan"><span class="n">2</span>Le plan</a></li>
-      <li><a href="#cadence"><span class="n">3</span>Cadence</a></li>
-      <li><a href="#donnee"><span class="n">4</span>Donnée</a></li>
-      <li><a href="#usage"><span class="n">5</span>Usage</a></li>
-      <li><a href="#risques"><span class="n">6</span>Succès et risques</a></li>
+      <li><a href="#enjeu">L’enjeu</a></li>
+      <li><a href="#plan">Le plan</a></li>
+      <li><a href="#cadence">Cadence</a></li>
+      <li><a href="#donnee">Donnée</a></li>
+      <li><a href="#usage">Usage</a></li>
+      <li><a href="#risques">Succès et risques</a></li>
       <li><a href="#annexe">Annexe</a></li>
     </ul>
   </div>
@@ -625,7 +626,7 @@ li{margin-bottom:4px}
 <!-- 1 -->
 <section class="sec" id="enjeu" aria-labelledby="h-1">
   <div class="wrap">
-    <h2 class="sec-h" id="h-1"><span class="sec-n" aria-hidden="true">01</span>L’enjeu Kerogo et les trois enjeux du poste</h2>
+    <h2 class="sec-h" id="h-1">L’enjeu Kerogo et les trois enjeux du poste</h2>
 
     <div class="grid3">
       <div class="card"><p><strong class="lbl lbl-block">Contexte :</strong> la concentration de 50 % du marché des cabinets comptables, attendue à 5 ans, l’est désormais à 3 ans. Les opportunités sont là : il faut accélérer.</p></div>
@@ -665,7 +666,7 @@ li{margin-bottom:4px}
 <!-- 2 -->
 <section class="sec alt" id="plan" aria-labelledby="h-2">
   <div class="wrap">
-    <h2 class="sec-h" id="h-2"><span class="sec-n" aria-hidden="true">02</span>Le plan en un coup d’œil</h2>
+    <h2 class="sec-h" id="h-2">Le plan en un coup d’œil</h2>
     <p class="intro">Trois temps, comprendre, mettre en place, tester, pour viser 9 intégrations sans dégrader la qualité (J0 = prise de poste). Mettre en place : construire le cadre et les outils, et les essayer à blanc. Tester : les éprouver en réel. La revue J100 décide de ce qu’on généralise.</p>
 
     <figure class="frise" aria-labelledby="frise-t">
@@ -698,22 +699,17 @@ li{margin-bottom:4px}
 <!-- 3 -->
 <section class="sec" id="cadence" aria-labelledby="h-3">
   <div class="wrap">
-    <h2 class="sec-h" id="h-3"><span class="sec-n" aria-hidden="true">03</span>Enjeu 1 : augmenter la cadence des intégrations</h2>
+    <h2 class="sec-h" id="h-3">Enjeu 1 : augmenter la cadence des intégrations</h2>
     <div class="objectif"><p><span class="lbl">Objectif :</span> 9 intégrations en 2027, sans dégrader la qualité. Trois leviers : industrialiser, déléguer, anticiper dès la due diligence.</p></div>
 
     <div class="leviers">
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">1</span><span>Levier 1. Industrialiser : l’agent de pilotage (agent 1)</span></h3>
+        <h3><span>Levier 1. Industrialiser : l’agent de pilotage (agent 1)</span></h3>
         <ul class="prose">
           <li><strong class="lbl c-con">Il lit :</strong> les fiches du blueprint ; transcriptions, mails, canaux Slack, état des outils (selon les accès).</li>
           <li><strong class="lbl c-res">Il fait :</strong> compare le prévu au réel, repère les statuts contredits, indique les tâches débloquées, propose les priorités de la semaine, et prépare toutes les relances, en interne et en externe.</li>
           <li><strong class="lbl c-liv">Il adresse chaque jour un rapport</strong> au directeur des intégrations ; une version allégée part aux autres personnes concernées.</li>
-          <li><strong class="lbl c-liv">Contenu du rapport :</strong>
-            <ul>
-              <li>brouillons de toutes les relances : en interne (équipe data, équipes RH, autres équipes concernées), en externe (auprès des cabinets) ;</li>
-              <li>propositions de mise à jour du blueprint en cours ;</li>
-              <li>ordres du jour, éléments retrouvés dans les conversations.</li>
-            </ul></li>
+          <li><strong class="lbl c-liv">Contenu du rapport :</strong> brouillons de relance (équipes internes et cabinets), mises à jour du blueprint proposées, ordres du jour, éléments retrouvés dans les conversations.</li>
           <li><strong>Il prépare</strong> le point hebdomadaire ; la personne responsable valide, décide et envoie.</li>
           <li><strong>À la clôture,</strong> il propose d’alimenter le Playbook (le blueprint théorique), après décision humaine.</li>
           <li><strong class="lbl c-res">Ce que ça fait gagner :</strong> la visibilité chaque jour ; du temps sur la coordination, les relances et le point hebdomadaire ; il vise l’exhaustivité (aucune décision ni demande oubliée dans un fil).</li>
@@ -723,7 +719,7 @@ li{margin-bottom:4px}
       </article>
 
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">2</span><span>Levier 2. Déléguer : cadrer le modèle, le blueprint et le transfert</span></h3>
+        <h3><span>Levier 2. Déléguer : cadrer le modèle, le blueprint et le transfert</span></h3>
         <ul class="prose">
           <li><strong class="lbl">Modèle :</strong> un cabinet d’accueil, en local ou en hybride local/central, mène l’intégration (pas seulement l’adossement) ; il connaît les personnes, les process et les usages.</li>
           <li><strong class="lbl">Blueprint petit cabinet :</strong> étapes, parcours par archétype de cabinet, périmètre minimal cadré dès le départ, deux rythmes de pilotage (point hebdomadaire, comité).</li>
@@ -737,7 +733,7 @@ li{margin-bottom:4px}
       </article>
 
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">3</span><span>Levier 3. Anticiper dès la due diligence</span></h3>
+        <h3><span>Levier 3. Anticiper dès la due diligence</span></h3>
         <ul class="prose">
           <li>reprendre la due diligence existante, y ajouter une grille propre à l’intégration ;</li>
           <li>des critères préférentiels, jamais éliminatoires, qui calibrent l’accompagnement (léger, standard, renforcé) ;</li>
@@ -761,12 +757,12 @@ li{margin-bottom:4px}
 <!-- 4 -->
 <section class="sec alt" id="donnee" aria-labelledby="h-4">
   <div class="wrap">
-    <h2 class="sec-h" id="h-4"><span class="sec-n" aria-hidden="true">04</span>Enjeu 2 : fiabiliser la donnée et la facturation</h2>
+    <h2 class="sec-h" id="h-4">Enjeu 2 : fiabiliser la donnée et la facturation</h2>
     <div class="objectif"><p><span class="lbl">Objectif :</span> migrer sans erreur ni retard, là où se concentrent les difficultés (Salesforce, KeoOps, pénalités de retard). Je traite par niveau de risque, pas par volume. Trois leviers.</p></div>
 
     <div class="leviers">
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">1</span><span>Levier 1. Migrer par niveau de risque (cinq étapes)</span></h3>
+        <h3><span>Levier 1. Migrer par niveau de risque (cinq étapes)</span></h3>
         <ol class="steps">
           <li>partir du plan de facturation du cabinet, inventorier ses sources de données ;</li>
           <li>reconstituer contacts, comptes, opportunités, produits et occurrences de facturation, selon les règles Kerogo ;</li>
@@ -777,7 +773,7 @@ li{margin-bottom:4px}
       </article>
 
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">2</span><span>Levier 2. Fiabiliser les deux chaînes, avec l’équipe data</span></h3>
+        <h3><span>Levier 2. Fiabiliser les deux chaînes, avec l’équipe data</span></h3>
         <ul class="prose">
           <li><strong class="lbl">Deux chaînes :</strong> Order to cash (lettre de mission, facturation, encaissement) et Production (KeoOps) ; liens entre outils et clé commune client à confirmer.</li>
           <li><strong class="lbl">Récupérer l’existant :</strong> règles et cas spécifiques de l’équipe data ; dossier des anciennes migrations (plans de facturation, données, règles écrites).</li>
@@ -787,7 +783,7 @@ li{margin-bottom:4px}
       </article>
 
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">3</span><span>Levier 3. Contrôler la base client : l’agent 2</span></h3>
+        <h3><span>Levier 3. Contrôler la base client : l’agent 2</span></h3>
         <ul class="prose">
           <li><strong class="lbl c-ins">Script puis agent :</strong> le script traite le mécanique (champs vides, formats, doublons évidents), l’agent l’ambigu.</li>
           <li><strong class="lbl c-liv">Il prépare un rapport par cabinet :</strong> rapprochement vers 5 objets, cas ambigus, corrections à demander, lots prêts à migrer.</li>
@@ -818,32 +814,23 @@ li{margin-bottom:4px}
 <!-- 5 -->
 <section class="sec" id="usage" aria-labelledby="h-5">
   <div class="wrap">
-    <h2 class="sec-h" id="h-5"><span class="sec-n" aria-hidden="true">05</span>Enjeu 3 : obtenir un usage réel et rapide des outils</h2>
+    <h2 class="sec-h" id="h-5">Enjeu 3 : obtenir un usage réel et rapide des outils</h2>
     <div class="objectif"><p><span class="lbl">Objectif :</span> un usage réel, mesuré, dès les premiers mois après le rachat. Je commence par Salesforce ; la même méthode s’applique ensuite à KeoOps, Pennylane et Silae (sans accès aux données RH et paie). Trois leviers.</p></div>
 
     <div class="leviers">
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">1</span><span>Levier 1. Accompagnement au changement</span></h3>
+        <h3><span>Levier 1. Accompagnement au changement</span></h3>
         <ul class="prose">
           <li>un parcours de formation par métier ; des ambassadeurs dans les équipes du cabinet ; des rituels de revue avec les patrons ;</li>
           <li>les équipes des cabinets sont à former à Salesforce, comme moi ;</li>
-          <li>je me renseigne, avec l’administrateur Salesforce et le contact Salesforce de Kerogo, sur ce qui peut être mis à disposition de façon régulière :
-            <ul class="cols2">
-              <li>formation et documentation (Trailhead, Salesforce Help, communauté Trailblazer) ;</li>
-              <li>aide par IA (Help Agent) ;</li>
-              <li>guidage dans l’application ;</li>
-              <li>service de tickets ;</li>
-              <li>base de connaissances et FAQ ;</li>
-              <li>portail d’aide ;</li>
-              <li>chatbots et agents IA pour employés (dans Salesforce et Slack) ;</li>
-            </ul></li>
+          <li>je me renseigne, avec l’administrateur Salesforce et le contact Salesforce de Kerogo, sur ce qui peut être mis à disposition de façon régulière : formation (Trailhead…), aide par IA, guidage dans l’application, tickets, FAQ… ;</li>
           <li>ce qui est inclus dans les licences de Kerogo est à vérifier en semaine 1 ;</li>
         </ul>
         <div class="cent"><span class="cent-pill">100 jours</span><p>plan préparé à partir de l’existant ; test avec une intégration.</p></div>
       </article>
 
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">2</span><span>Levier 2. Cinq mesures d’usage</span></h3>
+        <h3><span>Levier 2. Cinq mesures d’usage</span></h3>
         <ul class="prose">
           <li>cinq mesures, lues dans les outils : l’<strong>accès</strong> (les comptes actifs), l’<strong>activité</strong> (les actions réelles), la <strong>couverture</strong> (la part des dossiers renseignés), la <strong>qualité</strong> (la complétude des données saisies) et le <strong>délai</strong> (l’écart entre un événement et sa saisie) ;</li>
         </ul>
@@ -854,7 +841,7 @@ li{margin-bottom:4px}
       </article>
 
       <article class="levier">
-        <h3><span class="lev-n" aria-hidden="true">3</span><span>Levier 3. Du signal à l’action : les prémices d’un agent 3</span></h3>
+        <h3><span>Levier 3. Du signal à l’action : les prémices d’un agent 3</span></h3>
         <ul class="prose">
           <li><strong class="lbl">Le signal :</strong> par exemple une baisse d’activité sur deux semaines, ou une couverture faible au jalon ;</li>
           <li><strong class="lbl">L’alerte :</strong> au départ, un simple suivi et une alerte qui m’est envoyée à moi seul ; j’agis moi-même (par exemple un mail à l’ambassadeur du métier ou au cabinet) ;</li>
@@ -886,7 +873,7 @@ li{margin-bottom:4px}
 <!-- 6 -->
 <section class="sec alt" id="risques" aria-labelledby="h-6">
   <div class="wrap">
-    <h2 class="sec-h" id="h-6"><span class="sec-n" aria-hidden="true">06</span>Facteurs de succès et risques</h2>
+    <h2 class="sec-h" id="h-6">Facteurs de succès et risques</h2>
     <p class="intro">Sept facteurs de succès à 12 mois (fin 2027) ; les cibles sont proposées et restent à fixer ensemble.</p>
     <table class="tbl cards">
       <thead><tr><th scope="col">Facteur</th><th scope="col">Ce que je suivrais</th><th scope="col">Cible proposée</th></tr></thead>
