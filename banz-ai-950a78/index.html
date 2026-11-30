@@ -208,6 +208,37 @@
     .ws-foot > div { padding: 4px 9px; font-size: 9px; }
     .sources { display: none; }
   }
+
+  /* Bandeau en deux colonnes pour une vidéo portrait (validé le 2026-11-30) : titre en haut, texte et boutons à gauche, vidéo à droite.
+     À garder en fin de feuille : ces règles complètent header.band et .video, à l'écran comme à l'impression. */
+  header.hero { padding: 34px 36px 36px; }
+  header.hero h1 { margin: 6px 0 24px; max-width: none; }
+  .hero-cols { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 44px; align-items: start; }
+  .hero-text .lede { max-width: none; margin: -5px 0 0; }
+  .hero-text .byline { margin: 18px 0 8px; }
+  /* Présentation courte : texte un peu plus grand et vidéo plus petite, pour limiter le vide sous les boutons */
+  @media screen and (min-width: 761px) {
+    .hero-cols.short { grid-template-columns: minmax(0, 1fr) 224px; }
+    .hero-cols.short .lede { font-size: 20px; line-height: 1.6; margin: -6px 0 0; }
+    .hero-cols.short .byline { margin: 26px 0 16px; }
+  }
+  .hero .video { margin: 0; }
+  .hero .video-frame.portrait { max-width: none; width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 18px 40px rgba(0, 0, 0, .35); }
+  .hero .video-icon { width: 60px; height: 60px; line-height: 60px; font-size: 20px; }
+  .hero .video-cap { color: var(--head-fg); opacity: .75; margin-top: 10px; }
+  @media (max-width: 760px) {
+    header.hero { padding: 26px 20px 28px; }
+    .hero-cols { grid-template-columns: 1fr; gap: 24px; }
+    .hero .video { order: -1; width: min(100%, 236px); margin: 0 auto; }
+  }
+  @media print {
+    header.hero { padding: 12px 14px 10px; } header.hero h1 { margin: 2px 0 6px; }
+    .hero-cols { grid-template-columns: minmax(0, 1fr) 84px; gap: 16px; } .hero .video { order: 0; width: auto; margin: 0; }
+    .hero-text .lede { margin: 0; } .hero-text .byline { margin: 4px 0 0; }
+    .hero .video-frame.portrait { border-radius: 6px; box-shadow: none; }
+    .hero .video-icon { width: 24px; height: 24px; line-height: 24px; font-size: 9px; }
+    .hero .video-cap { font-size: 6.5px; margin-top: 3px; overflow-wrap: anywhere; } .hero .video-cap .print-only { display: block; }
+  }
 </style>
 <meta name="robots" content="noindex, nofollow">
 <script>if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://thomasbousseau.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
@@ -234,16 +265,15 @@
 
 <body>
 <main>
-<header class="band">
+<header class="band hero">
 <div class="eyebrow">Banz-Ai · Directeur des opérations</div>
 <h1>Mes 100 premiers jours : tenir chaque objectif, <em>protéger la marge</em></h1>
+<div class="hero-cols">
+<div class="hero-text">
 <p class="lede">L'IA et les agents transforment les organisations. Il faut adapter à la fois le métier (processus écrits, rôles clairs, contrôle humain) et la technique (connaissances et données lisibles par les équipes et par l'IA). <br><br>Chez Golden Bees et au Groupe Figaro, j'ai mis en place une organisation par le pilotage pour des projets média complexes, avec parfois jusqu'à 7 médias par campagne : gestion digitalisée de l'onboarding au suivi, lancements simplifiés et KPI précis (délais de lancement, mise en place, NPS). J'ai aussi une très bonne culture tech et produit. <br><br>C'est sur cette expérience, couplée à celle de directeur du produit Lila, que je m'appuierai pour organiser votre delivery.</p>
 <p class="byline">Thomas Bousseau · thomas.bousseau@gmail.com · <a href="https://www.linkedin.com/in/thomasbousseau/">LinkedIn</a> · Novembre 2026</p>
 <a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-banz-ai-haut" data-goatcounter-title="Banz-Ai : rendez-vous (haut)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-banz-ai-haut" data-goatcounter-title="Banz-Ai : CV (haut)">Voir mon CV</a>
-</header>
-
-<p class="note"><strong>Avant de lire.</strong> Cette analyse repose sur des informations publiques : elle est incomplète, et je serais ravi d'en savoir plus pour la rendre plus précise.</p>
-
+</div>
 <section class="video">
 <div class="video-frame portrait" id="video-banz-ai">
 <button type="button" class="video-play" aria-label="Lancer la vidéo" data-goatcounter-click="video-banz-ai" data-goatcounter-title="Banz-Ai : vidéo lancée"
@@ -254,6 +284,11 @@
 </div>
 <p class="video-cap">Mon plan en une minute. <span class="print-only">Vidéo : https://youtu.be/E99q16LwJXE</span></p>
 </section>
+</div>
+</header>
+
+<p class="note"><strong>Avant de lire.</strong> Cette analyse repose sur des informations publiques : elle est incomplète, et je serais ravi d'en savoir plus pour la rendre plus précise.</p>
+
 
 <h2>Ma lecture de Banz-Ai</h2>
 <p class="legend"><span class="tag">public</span> information publiée ·
