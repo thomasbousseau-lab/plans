@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directeur du pôle Delivery — Mes 100 premiers jours chez Groupe Senef · Thomas Bousseau</title>
+<style>
+  :root {
+    --ink: #16202e;
+    --muted: #5b6676;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5fbf;
+    --accent-soft: #e8f0fc;
+    --hyp: #8a5a00;
+    --hyp-soft: #fdf3dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+  .byline { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .fact .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .fact .v { font-size: 17px; font-weight: 600; margin: 2px 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .tag.hyp { background: var(--hyp-soft); color: var(--hyp); }
+  .legend { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .month { display: grid; grid-template-columns: 92px 1fr; gap: 16px; margin-bottom: 12px; break-inside: avoid; }
+  .month .num { font-weight: 700; color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .month .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 10px; }
+  .month .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .validate { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--hyp-soft); color: var(--hyp); font-size: 14px; }
+  .proof { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .note { border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    .month { grid-template-columns: 1fr; gap: 4px; }
+  }
+  /* composants communs */
+  :root { --head-bg: var(--ink); --head-fg: #ffffff; --head-accent: var(--accent); --btn-bg: var(--accent); --btn-fg: #ffffff;
+          --radius: 10px; --done-bg: var(--accent-soft); --check-bg: var(--hyp-soft); }
+  header.band { background: var(--head-bg); color: var(--head-fg); border-radius: var(--radius); padding: 30px 30px 26px; }
+  header.band .eyebrow { color: var(--head-accent); }
+  header.band .lede { color: var(--head-fg); opacity: .85; }
+  header.band .byline, header.band .byline a { color: var(--head-fg); opacity: .7; }
+  h1 em { font-style: normal; color: var(--head-accent); }
+  .card, .validate { border-radius: var(--radius); }
+  .card.tint { background: var(--accent-soft); border-color: transparent; }
+  .card.tint .k { color: var(--accent); font-weight: 700; }
+  .cta { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); border: 2px solid var(--btn-bg); font-weight: 600; font-size: 15px;
+         padding: 10px 20px; border-radius: var(--radius); text-decoration: none; margin: 16px 10px 0 0; }
+  .cta.ghost { background: transparent; color: var(--head-fg); border-color: var(--head-fg); }
+  .cta-block { text-align: center; padding: 26px 18px; background: var(--head-bg); border-color: var(--head-bg); color: var(--head-fg); }
+  .cta-block h3 { color: var(--head-fg); }
+  .cta-block p { max-width: 54ch; margin: 0 auto; opacity: .8; }
+  .note { border-left: 3px solid var(--btn-bg); background: var(--card); border-radius: 4px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .stats { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  .stat { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .n { font-size: 34px; line-height: 1.1; color: var(--ink); font-weight: 600; }
+  .stat .w { font-weight: 600; margin: 4px 0 2px; }
+  .stat .c { color: var(--muted); font-size: 13px; }
+  .stats.four { grid-template-columns: repeat(4, 1fr); }
+  .stats.four .stat .n { font-size: 30px; }
+  @media (max-width: 980px) { .stats.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .stats.four { grid-template-columns: 1fr; } }
+  .stat .delta { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: var(--btn-bg); color: var(--btn-fg); font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: 0; }
+  .stat .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 12.5px; color: var(--ink); }
+  .stat .flow span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .stat .flow i { font-style: normal; color: var(--muted); }
+  .mission { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 16px 18px; margin-top: 12px; }
+  .mission .label { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .mission .grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mission .card { background: var(--bg); border-color: transparent; padding: 12px 14px; }
+  .mission .card p { font-size: 13.5px; margin: 0; }
+  .mission .k2 { font-weight: 700; margin-bottom: 4px; }
+  .mission .after { color: var(--muted); margin: 10px 0 0; }
+  .ws { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; break-inside: avoid; }
+  .ws-head { background: var(--head-bg); color: var(--head-fg); padding: 14px 18px; }
+  summary.ws-head { display: block; cursor: pointer; list-style: none; position: relative; padding-right: 170px; }
+  summary.ws-head::-webkit-details-marker { display: none; }
+  .ws-head .ws-num { color: var(--head-accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .ws-head h3 { color: var(--head-fg); margin: 2px 0 4px; }
+  .ws-head p { margin: 0; opacity: .8; }
+  .ws-toggle { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600;
+               border: 1px solid var(--head-fg); border-radius: 99px; padding: 5px 12px; white-space: nowrap; opacity: .9; }
+  .ws-toggle::before { content: attr(data-closed); }
+  details[open] .ws-toggle::before { content: attr(data-open); }
+  .ws-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 14px 18px; }
+  .ws-cols .label { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .ws-cols p { margin: 0 0 8px; }
+  .ws-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .ws-foot > div { padding: 10px 18px; font-size: 14px; }
+  .ws-foot span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .ws-foot .done { background: var(--done-bg); }
+  .ws-foot .check { background: var(--check-bg); }
+  @media (max-width: 820px) { .stats { grid-template-columns: 1fr; } .mission .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .ws-cols, .ws-foot { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { summary.ws-head { padding-right: 18px; } .ws-toggle { position: static; display: inline-block; transform: none; margin-top: 8px; } }
+  @media (max-width: 480px) { .mission .grid { grid-template-columns: 1fr; } }
+  /* format court (2026-10-21) : vidéo, réalisations, chantiers à deux colonnes */
+  .video { margin-top: 16px; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 640px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: var(--head-bg); }
+  .video-frame.portrait { aspect-ratio: 9 / 16; max-width: 320px; }
+  .video-frame iframe, .video-play, .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play { padding: 0; cursor: pointer; background: none; }
+  .video-play img { object-fit: cover; }
+  .video-frame.portrait .video-play img { transform: scale(1.03); }
+  .video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%;
+                background: var(--btn-bg); color: var(--btn-fg); font-size: 28px; line-height: 74px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .video-frame.portrait .video-icon { top: 86%; }
+  .video-frame.placeholder { display: flex; align-items: center; justify-content: center; color: var(--head-fg); opacity: .85; font-size: 14px; text-align: center; padding: 16px; }
+  .video-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .print-only { display: none; }
+  .proofs { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .proof-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .proof-card .proof-mission { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .proof-card .n { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+  .proof-card .w { font-weight: 600; margin: 4px 0 2px; }
+  .proof-card .c { color: var(--muted); font-size: 13px; }
+  .proof-card .x { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .franchise { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .ws-head .d100 { margin-top: 6px; opacity: 1; }
+  .ws-head .d100 b { color: var(--head-accent); }
+  .ws-cols.two { grid-template-columns: 1fr 1.4fr; }
+  ul.phased { list-style: none; padding-left: 0; } ul.phased li { margin-bottom: 6px; } ul.phased b { display: block; font-size: 12px; color: var(--accent); }
+  .ws-foot.one { grid-template-columns: 1fr; }
+  @media (max-width: 980px) { .proofs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .proofs { grid-template-columns: 1fr; } }
+  @page { size: A4; margin: 8mm 11mm; }
+  @media print {
+    body { background: #fff; font-size: 9px; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { padding: 0; max-width: none; }
+    h1 { font-size: 18px; margin: 2px 0 5px; }
+    h2 { font-size: 12px; margin: 8px 0 4px; break-after: avoid; }
+    h3 { font-size: 10.5px; margin: 0 0 3px; }
+    p { margin: 0 0 4px; }
+    li { margin-bottom: 1px; }
+    ul { padding-left: 13px; }
+    .eyebrow { font-size: 9px; }
+    .lede { font-size: 10.5px; max-width: none; }
+    .byline, .legend, footer { font-size: 8.5px; }
+    .byline { margin-top: 4px; } .legend { margin-bottom: 5px; }
+    .card { padding: 6px 9px; border-radius: 6px; break-inside: avoid; }
+    .grid { gap: 6px; grid-template-columns: repeat(3, 1fr); }
+    .grid[style] { margin-top: 7px !important; }
+    .card[style] { margin-top: 6px !important; }
+    .fact .k, .label, th, .month .label { font-size: 7.5px; margin-bottom: 1px; }
+    .fact .v { font-size: 10px; margin: 1px 0; }
+    .tag { font-size: 7.5px; padding: 0 5px; }
+    .month { grid-template-columns: 1fr; gap: 2px; margin-bottom: 7px; break-inside: avoid; }
+    .month .num { font-size: 8px; padding-top: 0; }
+    .month .cols { grid-template-columns: 1fr 1.15fr 0.85fr; gap: 9px; margin-top: 4px; }
+    .proof, .validate { font-size: 9px; margin-top: 4px; }
+    .validate { padding: 4px 8px; border-radius: 5px; }
+    table { font-size: 9px; } th, td { padding: 4px 6px; }
+    footer { margin-top: 10px; padding-top: 6px; }
+    /* format court */
+    .video-frame { max-width: 300px; } .video-icon { width: 34px; height: 34px; line-height: 34px; font-size: 13px; }
+    .video-frame.portrait { max-width: 95px; }
+    .video-frame.placeholder { font-size: 9px; }
+    .video-cap { font-size: 8.5px; } .print-only { display: inline; }
+    .proofs { gap: 6px; grid-template-columns: repeat(4, 1fr); }
+    .proof-card { padding: 5px 7px; border-top-width: 2px; break-inside: avoid; }
+    .proof-card .proof-mission { font-size: 7px; margin-bottom: 2px; } .proof-card .n { font-size: 14px; }
+    .proof-card .w { font-size: 8px; margin: 1px 0; } .proof-card .c, .proof-card .x { font-size: 7.5px; } .proof-card .x { margin-top: 3px; padding-top: 3px; }
+    .franchise { font-size: 8.5px; margin-top: 4px; }
+    /* composants communs */
+    header.band { padding: 12px 14px 10px; }
+    .cta { font-size: 9px; padding: 4px 10px; margin: 6px 6px 0 0; border-width: 1px; }
+    .cta-block { padding: 8px; }
+    .note { padding: 5px 9px; margin-top: 6px; }
+    .stats { gap: 6px; }
+    .stat { padding: 5px 7px; border-top-width: 2px; }
+    .stat .n { font-size: 15px; } .stat .w { font-size: 8px; margin: 1px 0; } .stat .c { font-size: 7.5px; }
+    .stats.four { grid-template-columns: repeat(4, 1fr); } .stats.four .stat .n { font-size: 14px; }
+    .stat .delta { font-size: 8px; padding: 0 5px; margin-left: 4px; } .stat .flow { font-size: 7px; gap: 2px 3px; margin-top: 3px; } .stat .flow span { padding: 0 3px; border-radius: 3px; }
+    .mission { padding: 6px 9px; margin-top: 6px; }
+    .mission .label { font-size: 7.5px; } .mission .card { padding: 5px 7px; } .mission .card p { font-size: 8.5px; }
+    .mission .after { margin-top: 4px; }
+    .ws-toggle { display: none; } summary.ws-head { padding-right: 9px; }
+    .ws { margin-bottom: 6px; }
+    .ws-head { padding: 5px 9px; } .ws-head .ws-num { font-size: 7.5px; } .ws-head h3 { margin: 0 0 1px; }
+    .ws-cols { gap: 9px; padding: 5px 9px; } .ws-cols .label, .ws-foot span { font-size: 7.5px; margin-bottom: 1px; } .ws-cols p { margin: 0 0 3px; }
+    .ws-foot > div { padding: 4px 9px; font-size: 9px; }
+    .sources { display: none; }
+  }
+
+  /* Bandeau en deux colonnes pour une vidéo portrait (validé le 2026-11-30) : titre en haut, texte et boutons à gauche, vidéo à droite.
+     À garder en fin de feuille : ces règles complètent header.band et .video, à l'écran comme à l'impression. */
+  header.hero { padding: 34px 36px 36px; }
+  header.hero h1 { margin: 6px 0 24px; max-width: none; }
+  .hero-cols { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 44px; align-items: start; }
+  .hero-text .lede { max-width: none; margin: -5px 0 0; }
+  .hero-text .byline { margin: 18px 0 8px; }
+  /* Présentation courte : texte un peu plus grand et vidéo plus petite, pour limiter le vide sous les boutons */
+  @media screen and (min-width: 761px) {
+    .hero-cols.short { grid-template-columns: minmax(0, 1fr) 224px; }
+    .hero-cols.short .lede { font-size: 20px; line-height: 1.6; margin: -6px 0 0; }
+    .hero-cols.short .byline { margin: 26px 0 16px; }
+  }
+  .hero .video { margin: 0; }
+  .hero .video-frame.portrait { max-width: none; width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 18px 40px rgba(0, 0, 0, .35); }
+  .hero .video-icon { width: 60px; height: 60px; line-height: 60px; font-size: 20px; }
+  .hero .video-cap { color: var(--head-fg); opacity: .75; margin-top: 10px; }
+  @media (max-width: 760px) {
+    header.hero { padding: 26px 20px 28px; }
+    .hero-cols { grid-template-columns: 1fr; gap: 24px; }
+    .hero .video { order: -1; width: min(100%, 236px); margin: 0 auto; }
+  }
+  @media print {
+    header.hero { padding: 12px 14px 10px; } header.hero h1 { margin: 2px 0 6px; }
+    .hero-cols { grid-template-columns: minmax(0, 1fr) 84px; gap: 16px; } .hero .video { order: 0; width: auto; margin: 0; }
+    .hero-text .lede { margin: 0; } .hero-text .byline { margin: 4px 0 0; }
+    .hero .video-frame.portrait { border-radius: 6px; box-shadow: none; }
+    .hero .video-icon { width: 24px; height: 24px; line-height: 24px; font-size: 9px; }
+    .hero .video-cap { font-size: 6.5px; margin-top: 3px; overflow-wrap: anywhere; } .hero .video-cap .print-only { display: block; }
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+<script>if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://thomasbousseau.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #171e96; --muted: #4a4f6b; --line: #dfe3f0; --bg: #f7f7f7; --card: #ffffff;
+          --accent: #2b2aff; --accent-soft: #d4e9fb; --hyp: #171e96; --hyp-soft: #f4f4f4;
+          --head-bg: #171e96; --head-fg: #ffffff; --head-accent: #a8cdf7; --btn-bg: #2b2aff; --btn-fg: #ffffff;
+          --radius: 4px; --done-bg: #d4e9fb; --check-bg: #f4f4f4; }
+  body { font-family: Inter, Arial, Helvetica, sans-serif; color: #1f2340; }
+  h1, h2, h3, .proof-card .n, .fact .v { font-family: Outfit, Inter, sans-serif; font-weight: 500; color: inherit; }
+  h1 { font-size: 36px; line-height: 1.15; } h2 { font-size: 25px; color: #171e96; }
+  .cta { border-radius: 2px; font-weight: 600; }
+  .cta.ghost { background: transparent; border-color: #ffffff; }
+  .ws-head { background: #171e96; }
+  .tag { background: #d4e9fb; color: #171e96; }
+  .tag.hyp { background: #f4f4f4; color: #171e96; }
+  @media print { h1 { font-size: 18px; } h2 { font-size: 12px; } }
+</style>
+</head>
+
+<body>
+<main>
+<header class="band hero">
+<div class="eyebrow">Groupe Senef · Directeur du pôle Delivery</div>
+<h1>Mes 100 premiers jours : un Delivery qui déploie plus vite, <em>et plus rentable</em></h1>
+<div class="hero-cols short">
+<div class="hero-text">
+<p class="lede">Progisap, Progiclean, Seenet et la paie Silae, plus de 2 000 structures, et l'accélération européenne voulue avec Oakley Capital : votre pôle Delivery doit passer à l'échelle. En comité de direction, j'ai structuré des équipes opérationnelles, piloté la marge et automatisé leurs processus : voici comment je m'y prendrais chez Groupe Senef.</p>
+<p class="byline">Thomas Bousseau · thomas.bousseau@gmail.com · <a href="https://www.linkedin.com/in/thomasbousseau/">LinkedIn</a> · Novembre 2026</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-senef-haut" data-goatcounter-title="Groupe Senef : rendez-vous (haut)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-senef-haut" data-goatcounter-title="Groupe Senef : CV (haut)">Voir mon CV</a>
+</div>
+<section class="video">
+<div class="video-frame portrait" id="video-senef">
+<button type="button" class="video-play" aria-label="Lancer la vidéo" data-goatcounter-click="video-senef" data-goatcounter-title="Groupe Senef : vidéo lancée"
+ onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/1-E8P92dXyU?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Vidéo de Thomas Bousseau';this.parentNode.replaceChildren(f);">
+<img src="https://i.ytimg.com/vi/1-E8P92dXyU/maxresdefault.jpg" alt="Vidéo de Thomas Bousseau pour Groupe Senef" loading="lazy" onload="if(this.naturalWidth&lt;200){if(!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.35)';this.src='https://i.ytimg.com/vi/1-E8P92dXyU/hqdefault.jpg'}}" onerror="if(!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.35)';this.src='https://i.ytimg.com/vi/1-E8P92dXyU/hqdefault.jpg'}">
+<span class="video-icon" aria-hidden="true">▶</span>
+</button>
+</div>
+<p class="video-cap">Mon plan en une minute. <span class="print-only">Vidéo : https://youtu.be/1-E8P92dXyU</span></p>
+</section>
+</div>
+</header>
+
+<p class="note"><strong>Avant de lire.</strong> Cette analyse repose sur des informations publiques : elle est incomplète, et je serais ravi d'en savoir plus pour la rendre plus précise.</p>
+
+
+<h2>Ma lecture de Groupe Senef</h2>
+<p class="legend"><span class="tag">public</span> information publiée ·
+<span class="tag hyp">mon hypothèse</span> à confirmer avec vous.</p>
+<div class="grid">
+<div class="card fact"><div class="k">L'enjeu</div><div class="v">Faire de ce pôle une organisation structurée, efficace et rentable, au service de la satisfaction client, pendant que le groupe accélère en Europe</div><span class="tag">public</span></div><div class="card fact"><div class="k">Ce que vos clients disent</div><div class="v">« Remplacer un agent pour une semaine pouvait prendre plus de 2 h. Avec Progiclean, cela se fait en quelques secondes » : la valeur arrive quand le logiciel est bien déployé</div><span class="tag">public</span></div><div class="card fact"><div class="k">Mon hypothèse</div><div class="v">Le time-to-value et la marge se jouent au même endroit : la reprise des données et le paramétrage, encore refaits à chaque projet. Les standardiser par secteur fera gagner sur les deux</div><span class="tag hyp">mon hypothèse</span></div>
+</div>
+
+<h2>Le plan en trois chantiers</h2>
+<p class="legend">Cliquez sur un chantier pour voir le détail, phase par phase.</p>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-senef-1" data-goatcounter-title="Groupe Senef : chantier 1"><span class="ws-num">Chantier 1</span><h3>Construire le playbook Delivery</h3><p>Une méthode commune, des rôles clairs entre chefs de projet et experts métier, et quelques KPI partagés.</p><p class="d100"><b>Au jour 100 :</b> un playbook (méthode, gouvernance, outils, KPI) appliqué aux nouveaux projets, et une articulation claire chef de projet / expert métier.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les projets en cours : durée, dérapages, causes des retards.</li><li>Qui fait quoi entre chefs de projet Progi, Silae et experts métier.</li><li>Les passages de relais : avant-vente vers Delivery, Delivery vers Customer Success.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Suivre des projets dans les trois secteurs ; écouter chefs de projet, experts et clients.</li><li><b>Jours 31-60</b> Playbook v1 et RACI chef de projet / expert métier ; KPI communs (délai, marge, satisfaction).</li><li><b>Jours 61-100</b> Playbook appliqué à tous les nouveaux projets ; revue mensuelle avec le DGA.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les KPI que la direction et Oakley Capital suivent en premier.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-senef-2" data-goatcounter-title="Groupe Senef : chantier 2"><span class="ws-num">Chantier 2</span><h3>Industrialiser les déploiements</h3><p>Moins de sur-mesure à chaque projet, c'est un time-to-value plus court et une marge plus haute.</p><p class="d100"><b>Au jour 100 :</b> des modèles de reprise de données et de paramétrage par secteur, et les premières tâches de déploiement automatisées.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Ce qui est refait à chaque projet : reprise de données, paramétrage, formation.</li><li>Les écarts entre secteurs (aide à domicile, propreté, sécurité) et entre produits.</li><li>Le délai entre la signature et la première paie ou le premier planning en production.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Mesurer le temps passé par étape de déploiement, sur quelques projets récents.</li><li><b>Jours 31-60</b> Modèles de reprise et de paramétrage par secteur ; premières automatisations des tâches répétées.</li><li><b>Jours 61-100</b> Time-to-value suivi projet par projet ; feuille de route d'automatisation à 12 mois.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les étapes de déploiement les plus coûteuses aujourd'hui.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-senef-3" data-goatcounter-title="Groupe Senef : chantier 3"><span class="ws-num">Chantier 3</span><h3>Piloter la marge et faire grandir l'équipe</h3><p>Un pôle rentable, qui recrute et monte en compétence au rythme de la croissance.</p><p class="d100"><b>Au jour 100 :</b> un capacity planning fiable, la marge du Delivery suivie chaque mois, et un plan de recrutement et de montée en compétence.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>La charge et les compétences de chaque personne de l'équipe.</li><li>La marge par projet et par produit, et ce qui la fait dériver.</li><li>Les grands comptes multi-sites en cours, et leur niveau de risque.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Rencontrer chaque personne ; reprendre moi-même un projet sensible.</li><li><b>Jours 31-60</b> Capacity planning sur 3 mois ; marge du Delivery suivie avec la finance.</li><li><b>Jours 61-100</b> Plan de recrutement et de formation ; bilan chiffré et feuille de route à 12 mois.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les recrutements prévus et le budget du pôle.</div></div>
+</details>
+
+<h2>Ce que j'ai déjà fait, au plus près de vos missions</h2>
+<div class="proofs"><div class="proof-card"><div class="proof-mission">Structurer une organisation</div><div class="n">−3 ETP</div><div class="w">à volume constant, soit −20 % d'effectif</div><div class="c">Golden Bees : COO en CODIR, 15 personnes, management intermédiaire structuré</div><div class="x">Frameworks de performance : CA, taux de marge, délais de lancement, NPS</div></div><div class="proof-card"><div class="proof-mission">Satisfaction client et marge</div><div class="n">−11 pts</div><div class="w">de churn en 12 mois (60 % → 49 %)</div><div class="c">Golden Bees : qualité de service et data-visualisation client</div><div class="x">Marge brute pilotée avec le CFO, EBITDA suivi en CODIR</div></div><div class="proof-card"><div class="proof-mission">Industrialiser et automatiser</div><div class="n">−80 %</div><div class="w">de temps de préparation des bilans clients</div><div class="c">Groupe Figaro : workflow n8n et agent IA, conçus et mis en production</div><div class="x">30 nouveaux partenaires ATS connectés par API chez Golden Bees</div></div><div class="proof-card"><div class="proof-mission">Projets et transfert au client</div><div class="n">13</div><div class="w">personnes en 2 équipes, dont des chefs de projet digitaux</div><div class="c">Groupe Figaro : Customer Success et chefs de projet digitaux, pilotés par un management intermédiaire</div><div class="x">Missions de conseil : cartographie des processus et du SI, implémentation, transfert aux équipes</div></div></div>
+<p class="franchise"><strong>En toute franchise :</strong> je n'ai pas dirigé un pôle d'implémentation d'ERP, et je ne connais pas encore la paie ni vos secteurs. Ce que j'apporte : j'ai structuré des équipes opérationnelles en comité de direction, piloté la marge, automatisé les processus, et je mène aujourd'hui des missions de conseil qui vont de la cartographie du SI au transfert aux équipes.</p>
+
+<h2>Ce que je ne sais pas encore</h2>
+<div class="card">
+<ul>
+<li>Combien de temps s'écoule aujourd'hui entre la signature et la mise en production, par produit ?</li>
+<li>Quelle part du temps de déploiement part dans la reprise des données et le paramétrage ?</li>
+<li>Comment se répartit l'équipe entre chefs de projet Progi, Silae et experts métier ?</li>
+</ul>
+</div>
+
+<div class="card cta-block" style="margin-top:24px">
+<h3>Confrontons ce plan à votre réalité</h3>
+<p>Vingt minutes suffisent pour me dire où je vois juste et où je me trompe.</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-senef-bas" data-goatcounter-title="Groupe Senef : rendez-vous (bas)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-senef-bas" data-goatcounter-title="Groupe Senef : CV (bas)">Voir mon CV</a>
+</div>
+
+<footer>
+<p>Thomas Bousseau · thomas.bousseau@gmail.com</p>
+<p class="sources">Sources publiques consultées le 25 novembre 2026 : offre Groupe Senef · <a href="https://www.groupesenef.com/">groupesenef.com</a> · <a href="https://www.groupesenef.com/clients/">témoignages clients</a> · <a href="https://www.groupesenef.com/wp-content/uploads/2026/03/Groupe-SENEF_Communique_de_presse_0326.pdf">communiqué du 17 mars 2026</a></p>
+</footer>
+</main>
+<script>window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});</script>
+</body>
+</html>
