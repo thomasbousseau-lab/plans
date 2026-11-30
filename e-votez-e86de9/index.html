@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directeur Produit et Opérations — Mes 100 premiers jours chez E-votez · Thomas Bousseau</title>
+<style>
+  :root {
+    --ink: #16202e;
+    --muted: #5b6676;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5fbf;
+    --accent-soft: #e8f0fc;
+    --hyp: #8a5a00;
+    --hyp-soft: #fdf3dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+  .byline { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .fact .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .fact .v { font-size: 17px; font-weight: 600; margin: 2px 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .tag.hyp { background: var(--hyp-soft); color: var(--hyp); }
+  .legend { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .month { display: grid; grid-template-columns: 92px 1fr; gap: 16px; margin-bottom: 12px; break-inside: avoid; }
+  .month .num { font-weight: 700; color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .month .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 10px; }
+  .month .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .validate { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--hyp-soft); color: var(--hyp); font-size: 14px; }
+  .proof { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .note { border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    .month { grid-template-columns: 1fr; gap: 4px; }
+  }
+  /* composants communs */
+  :root { --head-bg: var(--ink); --head-fg: #ffffff; --head-accent: var(--accent); --btn-bg: var(--accent); --btn-fg: #ffffff;
+          --radius: 10px; --done-bg: var(--accent-soft); --check-bg: var(--hyp-soft); }
+  header.band { background: var(--head-bg); color: var(--head-fg); border-radius: var(--radius); padding: 30px 30px 26px; }
+  header.band .eyebrow { color: var(--head-accent); }
+  header.band .lede { color: var(--head-fg); opacity: .85; }
+  header.band .byline, header.band .byline a { color: var(--head-fg); opacity: .7; }
+  h1 em { font-style: normal; color: var(--head-accent); }
+  .card, .validate { border-radius: var(--radius); }
+  .card.tint { background: var(--accent-soft); border-color: transparent; }
+  .card.tint .k { color: var(--accent); font-weight: 700; }
+  .cta { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); border: 2px solid var(--btn-bg); font-weight: 600; font-size: 15px;
+         padding: 10px 20px; border-radius: var(--radius); text-decoration: none; margin: 16px 10px 0 0; }
+  .cta.ghost { background: transparent; color: var(--head-fg); border-color: var(--head-fg); }
+  .cta-block { text-align: center; padding: 26px 18px; background: var(--head-bg); border-color: var(--head-bg); color: var(--head-fg); }
+  .cta-block h3 { color: var(--head-fg); }
+  .cta-block p { max-width: 54ch; margin: 0 auto; opacity: .8; }
+  .note { border-left: 3px solid var(--btn-bg); background: var(--card); border-radius: 4px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .stats { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  .stat { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .n { font-size: 34px; line-height: 1.1; color: var(--ink); font-weight: 600; }
+  .stat .w { font-weight: 600; margin: 4px 0 2px; }
+  .stat .c { color: var(--muted); font-size: 13px; }
+  .stats.four { grid-template-columns: repeat(4, 1fr); }
+  .stats.four .stat .n { font-size: 30px; }
+  @media (max-width: 980px) { .stats.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .stats.four { grid-template-columns: 1fr; } }
+  .stat .delta { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: var(--btn-bg); color: var(--btn-fg); font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: 0; }
+  .stat .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 12.5px; color: var(--ink); }
+  .stat .flow span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .stat .flow i { font-style: normal; color: var(--muted); }
+  .mission { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 16px 18px; margin-top: 12px; }
+  .mission .label { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .mission .grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mission .card { background: var(--bg); border-color: transparent; padding: 12px 14px; }
+  .mission .card p { font-size: 13.5px; margin: 0; }
+  .mission .k2 { font-weight: 700; margin-bottom: 4px; }
+  .mission .after { color: var(--muted); margin: 10px 0 0; }
+  .ws { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; break-inside: avoid; }
+  .ws-head { background: var(--head-bg); color: var(--head-fg); padding: 14px 18px; }
+  summary.ws-head { display: block; cursor: pointer; list-style: none; position: relative; padding-right: 170px; }
+  summary.ws-head::-webkit-details-marker { display: none; }
+  .ws-head .ws-num { color: var(--head-accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .ws-head h3 { color: var(--head-fg); margin: 2px 0 4px; }
+  .ws-head p { margin: 0; opacity: .8; }
+  .ws-toggle { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600;
+               border: 1px solid var(--head-fg); border-radius: 99px; padding: 5px 12px; white-space: nowrap; opacity: .9; }
+  .ws-toggle::before { content: attr(data-closed); }
+  details[open] .ws-toggle::before { content: attr(data-open); }
+  .ws-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 14px 18px; }
+  .ws-cols .label { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .ws-cols p { margin: 0 0 8px; }
+  .ws-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .ws-foot > div { padding: 10px 18px; font-size: 14px; }
+  .ws-foot span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .ws-foot .done { background: var(--done-bg); }
+  .ws-foot .check { background: var(--check-bg); }
+  @media (max-width: 820px) { .stats { grid-template-columns: 1fr; } .mission .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .ws-cols, .ws-foot { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { summary.ws-head { padding-right: 18px; } .ws-toggle { position: static; display: inline-block; transform: none; margin-top: 8px; } }
+  @media (max-width: 480px) { .mission .grid { grid-template-columns: 1fr; } }
+  /* format court (2026-10-21) : vidéo, réalisations, chantiers à deux colonnes */
+  .video { margin-top: 16px; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 640px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: var(--head-bg); }
+  .video-frame.portrait { aspect-ratio: 9 / 16; max-width: 320px; }
+  .video-frame iframe, .video-play, .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play { padding: 0; cursor: pointer; background: none; }
+  .video-play img { object-fit: cover; }
+  .video-frame.portrait .video-play img { transform: scale(1.03); }
+  .video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%;
+                background: var(--btn-bg); color: var(--btn-fg); font-size: 28px; line-height: 74px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .video-frame.portrait .video-icon { top: 86%; }
+  .video-frame.placeholder { display: flex; align-items: center; justify-content: center; color: var(--head-fg); opacity: .85; font-size: 14px; text-align: center; padding: 16px; }
+  .video-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .print-only { display: none; }
+  .proofs { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .proof-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .proof-card .proof-mission { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .proof-card .n { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+  .proof-card .w { font-weight: 600; margin: 4px 0 2px; }
+  .proof-card .c { color: var(--muted); font-size: 13px; }
+  .proof-card .x { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .franchise { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .ws-head .d100 { margin-top: 6px; opacity: 1; }
+  .ws-head .d100 b { color: var(--head-accent); }
+  .ws-cols.two { grid-template-columns: 1fr 1.4fr; }
+  ul.phased { list-style: none; padding-left: 0; } ul.phased li { margin-bottom: 6px; } ul.phased b { display: block; font-size: 12px; color: var(--accent); }
+  .ws-foot.one { grid-template-columns: 1fr; }
+  @media (max-width: 980px) { .proofs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .proofs { grid-template-columns: 1fr; } }
+  @page { size: A4; margin: 8mm 11mm; }
+  @media print {
+    body { background: #fff; font-size: 9px; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { padding: 0; max-width: none; }
+    h1 { font-size: 18px; margin: 2px 0 5px; }
+    h2 { font-size: 12px; margin: 8px 0 4px; break-after: avoid; }
+    h3 { font-size: 10.5px; margin: 0 0 3px; }
+    p { margin: 0 0 4px; }
+    li { margin-bottom: 1px; }
+    ul { padding-left: 13px; }
+    .eyebrow { font-size: 9px; }
+    .lede { font-size: 10.5px; max-width: none; }
+    .byline, .legend, footer { font-size: 8.5px; }
+    .byline { margin-top: 4px; } .legend { margin-bottom: 5px; }
+    .card { padding: 6px 9px; border-radius: 6px; break-inside: avoid; }
+    .grid { gap: 6px; grid-template-columns: repeat(3, 1fr); }
+    .grid[style] { margin-top: 7px !important; }
+    .card[style] { margin-top: 6px !important; }
+    .fact .k, .label, th, .month .label { font-size: 7.5px; margin-bottom: 1px; }
+    .fact .v { font-size: 10px; margin: 1px 0; }
+    .tag { font-size: 7.5px; padding: 0 5px; }
+    .month { grid-template-columns: 1fr; gap: 2px; margin-bottom: 7px; break-inside: avoid; }
+    .month .num { font-size: 8px; padding-top: 0; }
+    .month .cols { grid-template-columns: 1fr 1.15fr 0.85fr; gap: 9px; margin-top: 4px; }
+    .proof, .validate { font-size: 9px; margin-top: 4px; }
+    .validate { padding: 4px 8px; border-radius: 5px; }
+    table { font-size: 9px; } th, td { padding: 4px 6px; }
+    footer { margin-top: 10px; padding-top: 6px; }
+    /* format court */
+    .video-frame { max-width: 300px; } .video-icon { width: 34px; height: 34px; line-height: 34px; font-size: 13px; }
+    .video-frame.portrait { max-width: 95px; }
+    .video-frame.placeholder { font-size: 9px; }
+    .video-cap { font-size: 8.5px; } .print-only { display: inline; }
+    .proofs { gap: 6px; grid-template-columns: repeat(4, 1fr); }
+    .proof-card { padding: 5px 7px; border-top-width: 2px; break-inside: avoid; }
+    .proof-card .proof-mission { font-size: 7px; margin-bottom: 2px; } .proof-card .n { font-size: 14px; }
+    .proof-card .w { font-size: 8px; margin: 1px 0; } .proof-card .c, .proof-card .x { font-size: 7.5px; } .proof-card .x { margin-top: 3px; padding-top: 3px; }
+    .franchise { font-size: 8.5px; margin-top: 4px; }
+    /* composants communs */
+    header.band { padding: 12px 14px 10px; }
+    .cta { font-size: 9px; padding: 4px 10px; margin: 6px 6px 0 0; border-width: 1px; }
+    .cta-block { padding: 8px; }
+    .note { padding: 5px 9px; margin-top: 6px; }
+    .stats { gap: 6px; }
+    .stat { padding: 5px 7px; border-top-width: 2px; }
+    .stat .n { font-size: 15px; } .stat .w { font-size: 8px; margin: 1px 0; } .stat .c { font-size: 7.5px; }
+    .stats.four { grid-template-columns: repeat(4, 1fr); } .stats.four .stat .n { font-size: 14px; }
+    .stat .delta { font-size: 8px; padding: 0 5px; margin-left: 4px; } .stat .flow { font-size: 7px; gap: 2px 3px; margin-top: 3px; } .stat .flow span { padding: 0 3px; border-radius: 3px; }
+    .mission { padding: 6px 9px; margin-top: 6px; }
+    .mission .label { font-size: 7.5px; } .mission .card { padding: 5px 7px; } .mission .card p { font-size: 8.5px; }
+    .mission .after { margin-top: 4px; }
+    .ws-toggle { display: none; } summary.ws-head { padding-right: 9px; }
+    .ws { margin-bottom: 6px; }
+    .ws-head { padding: 5px 9px; } .ws-head .ws-num { font-size: 7.5px; } .ws-head h3 { margin: 0 0 1px; }
+    .ws-cols { gap: 9px; padding: 5px 9px; } .ws-cols .label, .ws-foot span { font-size: 7.5px; margin-bottom: 1px; } .ws-cols p { margin: 0 0 3px; }
+    .ws-foot > div { padding: 4px 9px; font-size: 9px; }
+    .sources { display: none; }
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+<script>if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://thomasbousseau.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Karla:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Style E-votez, releve sur e-votez.fr le 2026-11-30 : titres Karla, texte Inter, vert foret #063f40,
+     jaune #ffd88b, fonds #fffefc, #ffeecd et #dcedda, arrondis 16px. */
+  :root { --ink: #232323; --muted: #4f5655; --line: #e9e1d0; --bg: #fffefc; --card: #ffffff;
+          --accent: #0b5f5c; --accent-soft: #dcedda; --hyp: #232323; --hyp-soft: #fff6e4;
+          --head-bg: #063f40; --head-fg: #ffffff; --head-accent: #ffd88b; --btn-bg: #ffd88b; --btn-fg: #063f40;
+          --radius: 16px; --done-bg: #dcedda; --check-bg: #fff6e4; }
+  body { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  h1, h2, h3, .proof-card .n, .fact .v { font-family: Karla, Inter, "Segoe UI", Arial, sans-serif; font-weight: 700; letter-spacing: 0; }
+  h1 { font-size: 39px; line-height: 1.13; } h2 { font-size: 28px; color: #232323; }
+  .cta { border-radius: 16px; font-weight: 700; }
+  .cta.ghost { background: transparent; color: #ffffff; border-color: #ffffff; }
+  .note { border-left-color: #ffd88b; } .proof-card { border-top-color: #ffd88b; }
+  .tag { background: var(--accent-soft); color: #063f40; }
+  .tag.hyp { background: #ffeecd; color: var(--ink); }
+  @media (max-width: 520px) { h1 { font-size: 31px; } }
+  @media print { body { font-size: 9.5px; } h1 { font-size: 19px; } h2 { font-size: 13px; } }
+</style>
+</head>
+
+<body>
+<main>
+<header class="band">
+<div class="eyebrow">E-votez · Directeur Produit et Opérations</div>
+<h1>Mes 100 premiers jours : réussir chaque scrutin, <em>préparer 2027</em></h1>
+<p class="lede">Chaque scrutin doit être irréprochable, même quand le volume augmente et que votre gamme s'élargit. J'ai dirigé les opérations de Golden Bees et, en parallèle, le produit Lila avec 1 PO et 9 développeurs : voici comment je relierais opérations et produit chez E-votez.</p>
+<p class="byline">Thomas Bousseau · thomas.bousseau@gmail.com · <a href="https://www.linkedin.com/in/thomasbousseau/">LinkedIn</a> · Novembre 2026</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-e-votez-haut" data-goatcounter-title="E-votez : rendez-vous (haut)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-e-votez-haut" data-goatcounter-title="E-votez : CV (haut)">Voir mon CV</a>
+</header>
+
+<p class="note"><strong>Avant de lire.</strong> Cette analyse repose sur des informations publiques : elle est incomplète, et je serais ravi d'en savoir plus pour la rendre plus précise.</p>
+
+<section class="video">
+<div class="video-frame portrait" id="video-e-votez">
+<button type="button" class="video-play" aria-label="Lancer la vidéo" data-goatcounter-click="video-e-votez" data-goatcounter-title="E-votez : vidéo lancée"
+ onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/bmMQh_rFfV8?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Vidéo de Thomas Bousseau';this.parentNode.replaceChildren(f);">
+<img src="https://i.ytimg.com/vi/bmMQh_rFfV8/maxresdefault.jpg" alt="Vidéo de Thomas Bousseau pour E-votez" loading="lazy" onload="if(this.naturalWidth&lt;200){if(!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.35)';this.src='https://i.ytimg.com/vi/bmMQh_rFfV8/hqdefault.jpg'}}" onerror="if(!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.35)';this.src='https://i.ytimg.com/vi/bmMQh_rFfV8/hqdefault.jpg'}">
+<span class="video-icon" aria-hidden="true">▶</span>
+</button>
+</div>
+<p class="video-cap">Mon plan en une minute. <span class="print-only">Vidéo : https://youtu.be/bmMQh_rFfV8</span></p>
+</section>
+
+<h2>Ma lecture de E-votez</h2>
+<p class="legend"><span class="tag">public</span> information publiée ·
+<span class="tag hyp">mon hypothèse</span> à confirmer avec vous.</p>
+<div class="grid">
+<div class="card fact"><div class="k">L'enjeu</div><div class="v">Réunir les opérations et le développement des solutions, aujourd'hui portés par la direction générale, pour accompagner votre croissance</div><span class="tag">public</span></div><div class="card fact"><div class="k">Ce qui change</div><div class="v">46,6 % des entreprises dotées d'un CSE déclarent avoir organisé une élection en 2023. Et depuis avril 2026, la CNIL a une nouvelle recommandation sur le vote électronique</div><span class="tag">public</span></div><div class="card fact"><div class="k">Mon hypothèse</div><div class="v">Avec des mandats souvent de quatre ans, 2027 devrait apporter une vague de scrutins. Pour garder la même qualité, il faut simplifier les étapes répétitives et réserver le temps des experts aux situations sensibles</div><span class="tag hyp">mon hypothèse</span></div>
+</div>
+
+<h2>Le plan en trois chantiers</h2>
+<p class="legend">Cliquez sur un chantier pour voir le détail, phase par phase.</p>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-e-votez-1" data-goatcounter-title="E-votez : chantier 1"><span class="ws-num">Chantier 1</span><h3>Sécuriser chaque scrutin et faire grandir l'équipe</h3><p>Garder la même exigence pour chaque client, même quand plusieurs échéances se croisent.</p><p class="d100"><b>Au jour 100 :</b> un plan de charge jusqu'à fin 2027, des règles d'escalade claires et un parcours de montée en compétence.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les échéances probables, la charge de chaque chef de projet et les périodes où les scrutins se croisent.</li><li>Les étapes critiques, de la préparation au dépouillement, et les difficultés déjà rencontrées.</li><li>Les compétences, les besoins d'appui et les sujets qui reposent sur une seule personne.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Suivre des scrutins de bout en bout avec les chefs de projet et les juristes ; construire avec eux une première vue de la charge.</li><li><b>Jours 31-60</b> Tester une répartition selon la charge et la sensibilité ; préciser quand alerter, et qui.</li><li><b>Jours 61-100</b> Étendre ce qui marche ; prévoir les renforts, les formations et un retour d'expérience après chaque scrutin sensible.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les volumes attendus en 2027, les renforts prévus et les rôles en cas d'alerte.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-e-votez-2" data-goatcounter-title="E-votez : chantier 2"><span class="ws-num">Chantier 2</span><h3>Construire la base de connaissance et simplifier les processus</h3><p>Des règles fiables, lisibles par l'équipe et par l'IA. L'automatisation et les agents aident, les experts valident. Aucune IA n'intervient dans le vote.</p><p class="d100"><b>Au jour 100 :</b> les processus prioritaires détaillés en fichiers .md et validés, une étape simplifiée pour les clients et une autre pour l'équipe, avec un gain mesuré.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les étapes répétitives : rétroplanning, contrôle des listes, documents, demandes des clients.</li><li>Les règles propres à chaque type de scrutin, leur source et la personne qui les valide.</li><li>Ce qui peut être automatisé sans IA, ce qu'un agent peut aider à faire et ce qui doit rester humain.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Choisir les processus prioritaires avec les équipes ; mesurer le temps passé et exclure les données des électeurs et des scrutins des essais d'IA.</li><li><b>Jours 31-60</b> Écrire les règles en .md, avec leur source, leur date et leur valideur ; simplifier une étape pour les clients et une pour l'équipe, d'abord avec des données fictives.</li><li><b>Jours 61-100</b> Mesurer les gains ; tester un agent qui retrouve une règle et cite sa source, puis l'étendre, le corriger ou l'arrêter.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les usages interdits, l'hébergement, les droits d'accès et les règles de sécurité.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-e-votez-3" data-goatcounter-title="E-votez : chantier 3"><span class="ws-num">Chantier 3</span><h3>Développer les nouvelles solutions avec l'équipe technique</h3><p>Partir des besoins des RH et des élus, puis avancer par étapes, sans fragiliser les solutions de vote.</p><p class="d100"><b>Au jour 100 :</b> une feuille de route partagée avec le directeur technique, des critères de mise en production et une première évolution testée avec des clients.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les besoins et les usages de la BDESE et des heures de délégation, et ce que l'IA pourrait y apporter, sans toucher au vote.</li><li>Les demandes des clients, les contraintes techniques et les exigences de la CNIL et de l'ANSSI.</li><li>Le parcours d'une évolution, du besoin à la mise en production.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Rencontrer des RH et des élus avec l'équipe ; revoir les priorités avec le directeur technique.</li><li><b>Jours 31-60</b> Classer les sujets selon leur valeur, leur risque et leur effort ; écrire les spécifications et les critères de recette.</li><li><b>Jours 61-100</b> Tester une première évolution avec des clients pilotes ; présenter le bilan et une feuille de route à 12 mois.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les priorités entre le vote et les nouvelles solutions, et qui donne le feu vert final.</div></div>
+</details>
+
+<h2>Ce que j'ai déjà fait, au plus près de vos missions</h2>
+<div class="proofs"><div class="proof-card"><div class="proof-mission">Piloter les opérations</div><div class="n">2</div><div class="w">organisations opérationnelles digitalisées et augmentées</div><div class="c">Golden Bees, 15 experts : workflows OPS automatisés (onboarding + suivi client), −3 ETP à volume constant</div><div class="x">Groupe Figaro, 13 personnes dont des chefs de projet digitaux : environ 30 % des tickets clients B2B automatisés par un chatbot</div></div><div class="proof-card"><div class="proof-mission">Anticiper les incidents</div><div class="n">30</div><div class="w">partenaires ATS connectés par API</div><div class="c">Golden Bees : des alertes sur les flux, envoyées à la bonne personne selon le type d'erreur</div><div class="x">Objectif : détecter l'incident avant la plainte du client</div></div><div class="proof-card"><div class="proof-mission">Simplifier les processus</div><div class="n">−80 %</div><div class="w">de temps de préparation des bilans clients des CSM</div><div class="c">Groupe Figaro : données clients et marché, agent IA et Gamma, orchestrés sur n8n</div><div class="x">Aussi : un chat connecté aux bases de données de l'entreprise</div></div><div class="proof-card"><div class="proof-mission">Développer avec la technique</div><div class="n">1</div><div class="w">logiciel RH lancé : Lila, la brique recrutement d'un SIRH</div><div class="c">Directeur produit, en collaboration avec le CTO, 1 PO et 9 développeurs</div><div class="x">Ateliers clients, MVP, maquettes Figma, feuille de route et bêta-tests</div></div></div>
+<p class="franchise"><strong>En toute franchise :</strong> je ne suis pas diplômé d'une école d'ingénieur, mais de HEC Montréal. Je devrai aussi apprendre le droit électoral et les exigences de sécurité du vote en ligne. J'apporte une expérience des opérations, un produit développé avec une équipe technique et l'habitude d'automatiser des processus.</p>
+
+<h2>Ce que je ne sais pas encore</h2>
+<div class="card">
+<ul>
+<li>Combien de scrutins prévoyez-vous en 2027, et quand la charge sera-t-elle la plus forte ?</li>
+<li>Comment se répartiront les décisions entre ce poste, la direction technique et la direction générale ?</li>
+<li>Quelle place auront la BDESE et les heures de délégation dans votre feuille de route ?</li>
+</ul>
+</div>
+
+<div class="card cta-block" style="margin-top:24px">
+<h3>Confrontons ce plan à votre réalité</h3>
+<p>Vingt minutes suffisent pour me dire où je vois juste et où je me trompe.</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-e-votez-bas" data-goatcounter-title="E-votez : rendez-vous (bas)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-e-votez-bas" data-goatcounter-title="E-votez : CV (bas)">Voir mon CV</a>
+</div>
+
+<footer>
+<p>Thomas Bousseau · thomas.bousseau@gmail.com</p>
+<p class="sources">Sources publiques consultées le 30 novembre 2026 : offre E-votez · <a href="https://www.e-votez.fr/">e-votez.fr</a> · <a href="https://www.e-votez.fr/solutions/cse/">élections CSE</a> · <a href="https://www.e-votez.fr/bdese/">BDESE</a> · <a href="https://www.e-votez.fr/heures-de-delegation/">heures de délégation</a> · <a href="https://www.cnil.fr/fr/recommandation-vote-electronique">CNIL, avril 2026</a> · <a href="https://www.qiiro.eu/actualites-cse/elections-cse-vague-renouvellement-2027">Qiiro, qui cite la Dares (février 2025)</a></p>
+</footer>
+</main>
+<script>window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});</script>
+</body>
+</html>
