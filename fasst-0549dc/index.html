@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head of CSM — Mes 100 premiers jours chez FASST · Thomas Bousseau</title>
+<style>
+  :root {
+    --ink: #16202e;
+    --muted: #5b6676;
+    --line: #dfe4ea;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #1f5fbf;
+    --accent-soft: #e8f0fc;
+    --hyp: #8a5a00;
+    --hyp-soft: #fdf3dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 70ch; }
+  .byline { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .fact .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .fact .v { font-size: 17px; font-weight: 600; margin: 2px 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .tag.hyp { background: var(--hyp-soft); color: var(--hyp); }
+  .legend { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .month { display: grid; grid-template-columns: 92px 1fr; gap: 16px; margin-bottom: 12px; break-inside: avoid; }
+  .month .num { font-weight: 700; color: var(--accent); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+  .month .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 10px; }
+  .month .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .validate { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--hyp-soft); color: var(--hyp); font-size: 14px; }
+  .proof { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .note { border-left: 3px solid var(--accent); background: var(--card); border-radius: 8px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 24px; }
+    .month { grid-template-columns: 1fr; gap: 4px; }
+  }
+  /* composants communs */
+  :root { --head-bg: var(--ink); --head-fg: #ffffff; --head-accent: var(--accent); --btn-bg: var(--accent); --btn-fg: #ffffff;
+          --radius: 10px; --done-bg: var(--accent-soft); --check-bg: var(--hyp-soft); }
+  header.band { background: var(--head-bg); color: var(--head-fg); border-radius: var(--radius); padding: 30px 30px 26px; }
+  header.band .eyebrow { color: var(--head-accent); }
+  header.band .lede { color: var(--head-fg); opacity: .85; }
+  header.band .byline, header.band .byline a { color: var(--head-fg); opacity: .7; }
+  h1 em { font-style: normal; color: var(--head-accent); }
+  .card, .validate { border-radius: var(--radius); }
+  .card.tint { background: var(--accent-soft); border-color: transparent; }
+  .card.tint .k { color: var(--accent); font-weight: 700; }
+  .cta { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); border: 2px solid var(--btn-bg); font-weight: 600; font-size: 15px;
+         padding: 10px 20px; border-radius: var(--radius); text-decoration: none; margin: 16px 10px 0 0; }
+  .cta.ghost { background: transparent; color: var(--head-fg); border-color: var(--head-fg); }
+  .cta-block { text-align: center; padding: 26px 18px; background: var(--head-bg); border-color: var(--head-bg); color: var(--head-fg); }
+  .cta-block h3 { color: var(--head-fg); }
+  .cta-block p { max-width: 54ch; margin: 0 auto; opacity: .8; }
+  .note { border-left: 3px solid var(--btn-bg); background: var(--card); border-radius: 4px; padding: 12px 16px; margin-top: 16px; color: var(--muted); }
+  .note strong { color: var(--ink); }
+  .stats { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+  .stat { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .stat .n { font-size: 34px; line-height: 1.1; color: var(--ink); font-weight: 600; }
+  .stat .w { font-weight: 600; margin: 4px 0 2px; }
+  .stat .c { color: var(--muted); font-size: 13px; }
+  .stats.four { grid-template-columns: repeat(4, 1fr); }
+  .stats.four .stat .n { font-size: 30px; }
+  @media (max-width: 980px) { .stats.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .stats.four { grid-template-columns: 1fr; } }
+  .stat .delta { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: var(--btn-bg); color: var(--btn-fg); font: 700 15px/1.4 system-ui, sans-serif; letter-spacing: 0; }
+  .stat .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 12.5px; color: var(--ink); }
+  .stat .flow span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .stat .flow i { font-style: normal; color: var(--muted); }
+  .mission { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 16px 18px; margin-top: 12px; }
+  .mission .label { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .mission .grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mission .card { background: var(--bg); border-color: transparent; padding: 12px 14px; }
+  .mission .card p { font-size: 13.5px; margin: 0; }
+  .mission .k2 { font-weight: 700; margin-bottom: 4px; }
+  .mission .after { color: var(--muted); margin: 10px 0 0; }
+  .ws { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; break-inside: avoid; }
+  .ws-head { background: var(--head-bg); color: var(--head-fg); padding: 14px 18px; }
+  summary.ws-head { display: block; cursor: pointer; list-style: none; position: relative; padding-right: 170px; }
+  summary.ws-head::-webkit-details-marker { display: none; }
+  .ws-head .ws-num { color: var(--head-accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .ws-head h3 { color: var(--head-fg); margin: 2px 0 4px; }
+  .ws-head p { margin: 0; opacity: .8; }
+  .ws-toggle { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600;
+               border: 1px solid var(--head-fg); border-radius: 99px; padding: 5px 12px; white-space: nowrap; opacity: .9; }
+  .ws-toggle::before { content: attr(data-closed); }
+  details[open] .ws-toggle::before { content: attr(data-open); }
+  .ws-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 14px 18px; }
+  .ws-cols .label { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .ws-cols p { margin: 0 0 8px; }
+  .ws-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .ws-foot > div { padding: 10px 18px; font-size: 14px; }
+  .ws-foot span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .ws-foot .done { background: var(--done-bg); }
+  .ws-foot .check { background: var(--check-bg); }
+  @media (max-width: 820px) { .stats { grid-template-columns: 1fr; } .mission .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .ws-cols, .ws-foot { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) { summary.ws-head { padding-right: 18px; } .ws-toggle { position: static; display: inline-block; transform: none; margin-top: 8px; } }
+  @media (max-width: 480px) { .mission .grid { grid-template-columns: 1fr; } }
+  /* format court (2026-10-21) : vidéo, réalisations, chantiers à deux colonnes */
+  .video { margin-top: 16px; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 640px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: var(--head-bg); }
+  .video-frame.portrait { aspect-ratio: 9 / 16; max-width: 320px; }
+  .video-frame iframe, .video-play, .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play { padding: 0; cursor: pointer; background: none; }
+  .video-play img { object-fit: cover; }
+  .video-frame.portrait .video-play img { transform: scale(1.03); }
+  .video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%;
+                background: var(--btn-bg); color: var(--btn-fg); font-size: 28px; line-height: 74px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .video-frame.portrait .video-icon { top: 86%; }
+  .video-frame.placeholder { display: flex; align-items: center; justify-content: center; color: var(--head-fg); opacity: .85; font-size: 14px; text-align: center; padding: 16px; }
+  .video-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .print-only { display: none; }
+  .proofs { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+  .proof-card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--btn-bg); border-radius: var(--radius); padding: 14px 16px; }
+  .proof-card .proof-mission { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .proof-card .n { font-size: 30px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+  .proof-card .w { font-weight: 600; margin: 4px 0 2px; }
+  .proof-card .c { color: var(--muted); font-size: 13px; }
+  .proof-card .x { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+  .franchise { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .ws-head .d100 { margin-top: 6px; opacity: 1; }
+  .ws-head .d100 b { color: var(--head-accent); }
+  .ws-cols.two { grid-template-columns: 1fr 1.4fr; }
+  ul.phased { list-style: none; padding-left: 0; } ul.phased li { margin-bottom: 6px; } ul.phased b { display: block; font-size: 12px; color: var(--accent); }
+  .ws-foot.one { grid-template-columns: 1fr; }
+  @media (max-width: 980px) { .proofs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .proofs { grid-template-columns: 1fr; } }
+  @page { size: A4; margin: 8mm 11mm; }
+  @media print {
+    body { background: #fff; font-size: 9px; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    main { padding: 0; max-width: none; }
+    h1 { font-size: 18px; margin: 2px 0 5px; }
+    h2 { font-size: 12px; margin: 8px 0 4px; break-after: avoid; }
+    h3 { font-size: 10.5px; margin: 0 0 3px; }
+    p { margin: 0 0 4px; }
+    li { margin-bottom: 1px; }
+    ul { padding-left: 13px; }
+    .eyebrow { font-size: 9px; }
+    .lede { font-size: 10.5px; max-width: none; }
+    .byline, .legend, footer { font-size: 8.5px; }
+    .byline { margin-top: 4px; } .legend { margin-bottom: 5px; }
+    .card { padding: 6px 9px; border-radius: 6px; break-inside: avoid; }
+    .grid { gap: 6px; grid-template-columns: repeat(3, 1fr); }
+    .grid[style] { margin-top: 7px !important; }
+    .card[style] { margin-top: 6px !important; }
+    .fact .k, .label, th, .month .label { font-size: 7.5px; margin-bottom: 1px; }
+    .fact .v { font-size: 10px; margin: 1px 0; }
+    .tag { font-size: 7.5px; padding: 0 5px; }
+    .month { grid-template-columns: 1fr; gap: 2px; margin-bottom: 7px; break-inside: avoid; }
+    .month .num { font-size: 8px; padding-top: 0; }
+    .month .cols { grid-template-columns: 1fr 1.15fr 0.85fr; gap: 9px; margin-top: 4px; }
+    .proof, .validate { font-size: 9px; margin-top: 4px; }
+    .validate { padding: 4px 8px; border-radius: 5px; }
+    table { font-size: 9px; } th, td { padding: 4px 6px; }
+    footer { margin-top: 10px; padding-top: 6px; }
+    /* format court */
+    .video-frame { max-width: 300px; } .video-icon { width: 34px; height: 34px; line-height: 34px; font-size: 13px; }
+    .video-frame.portrait { max-width: 95px; }
+    .video-frame.placeholder { font-size: 9px; }
+    .video-cap { font-size: 8.5px; } .print-only { display: inline; }
+    .proofs { gap: 6px; grid-template-columns: repeat(4, 1fr); }
+    .proof-card { padding: 5px 7px; border-top-width: 2px; break-inside: avoid; }
+    .proof-card .proof-mission { font-size: 7px; margin-bottom: 2px; } .proof-card .n { font-size: 14px; }
+    .proof-card .w { font-size: 8px; margin: 1px 0; } .proof-card .c, .proof-card .x { font-size: 7.5px; } .proof-card .x { margin-top: 3px; padding-top: 3px; }
+    .franchise { font-size: 8.5px; margin-top: 4px; }
+    /* composants communs */
+    header.band { padding: 12px 14px 10px; }
+    .cta { font-size: 9px; padding: 4px 10px; margin: 6px 6px 0 0; border-width: 1px; }
+    .cta-block { padding: 8px; }
+    .note { padding: 5px 9px; margin-top: 6px; }
+    .stats { gap: 6px; }
+    .stat { padding: 5px 7px; border-top-width: 2px; }
+    .stat .n { font-size: 15px; } .stat .w { font-size: 8px; margin: 1px 0; } .stat .c { font-size: 7.5px; }
+    .stats.four { grid-template-columns: repeat(4, 1fr); } .stats.four .stat .n { font-size: 14px; }
+    .stat .delta { font-size: 8px; padding: 0 5px; margin-left: 4px; } .stat .flow { font-size: 7px; gap: 2px 3px; margin-top: 3px; } .stat .flow span { padding: 0 3px; border-radius: 3px; }
+    .mission { padding: 6px 9px; margin-top: 6px; }
+    .mission .label { font-size: 7.5px; } .mission .card { padding: 5px 7px; } .mission .card p { font-size: 8.5px; }
+    .mission .after { margin-top: 4px; }
+    .ws-toggle { display: none; } summary.ws-head { padding-right: 9px; }
+    .ws { margin-bottom: 6px; }
+    .ws-head { padding: 5px 9px; } .ws-head .ws-num { font-size: 7.5px; } .ws-head h3 { margin: 0 0 1px; }
+    .ws-cols { gap: 9px; padding: 5px 9px; } .ws-cols .label, .ws-foot span { font-size: 7.5px; margin-bottom: 1px; } .ws-cols p { margin: 0 0 3px; }
+    .ws-foot > div { padding: 4px 9px; font-size: 9px; }
+    .sources { display: none; }
+  }
+
+  /* Bandeau en deux colonnes pour une vidéo portrait (validé le 2026-11-30) : titre en haut, texte et boutons à gauche, vidéo à droite.
+     À garder en fin de feuille : ces règles complètent header.band et .video, à l'écran comme à l'impression. */
+  header.hero { padding: 34px 36px 36px; }
+  header.hero h1 { margin: 6px 0 24px; max-width: none; }
+  .hero-cols { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 44px; align-items: start; }
+  .hero-text .lede { max-width: none; margin: -5px 0 0; }
+  .hero-text .byline { margin: 18px 0 8px; }
+  /* Présentation courte : texte un peu plus grand et vidéo plus petite, pour limiter le vide sous les boutons */
+  @media screen and (min-width: 761px) {
+    .hero-cols.short { grid-template-columns: minmax(0, 1fr) 224px; }
+    .hero-cols.short .lede { font-size: 20px; line-height: 1.6; margin: -6px 0 0; }
+    .hero-cols.short .byline { margin: 26px 0 16px; }
+  }
+  .hero .video { margin: 0; }
+  .hero .video-frame.portrait { max-width: none; width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 18px 40px rgba(0, 0, 0, .35); }
+  .hero .video-icon { width: 60px; height: 60px; line-height: 60px; font-size: 20px; }
+  .hero .video-cap { color: var(--head-fg); opacity: .75; margin-top: 10px; }
+  @media (max-width: 760px) {
+    header.hero { padding: 26px 20px 28px; }
+    .hero-cols { grid-template-columns: 1fr; gap: 24px; }
+    .hero .video { order: -1; width: min(100%, 236px); margin: 0 auto; }
+  }
+  @media print {
+    header.hero { padding: 12px 14px 10px; } header.hero h1 { margin: 2px 0 6px; }
+    .hero-cols { grid-template-columns: minmax(0, 1fr) 84px; gap: 16px; } .hero .video { order: 0; width: auto; margin: 0; }
+    .hero-text .lede { margin: 0; } .hero-text .byline { margin: 4px 0 0; }
+    .hero .video-frame.portrait { border-radius: 6px; box-shadow: none; }
+    .hero .video-icon { width: 24px; height: 24px; line-height: 24px; font-size: 9px; }
+    .hero .video-cap { font-size: 6.5px; margin-top: 3px; overflow-wrap: anywhere; } .hero .video-cap .print-only { display: block; }
+  }
+</style>
+<meta name="robots" content="noindex, nofollow">
+<script>if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://thomasbousseau.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s);}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Style FASST, releve sur fasst.io le 2026-11-30 : titres Barlow, texte DM Sans, bleu #1f425b, cyan #0cc0df,
+     fonds #f4f6f7 et #ecf8fb, boutons arrondis a 12px (blancs sur fond bleu). */
+  :root { --ink: #2d2d2d; --muted: #54565c; --line: #dfe5e9; --bg: #f4f6f7; --card: #ffffff;
+          --accent: #1f5f80; --accent-soft: #ecf8fb; --hyp: #2d2d2d; --hyp-soft: #f0f0f3;
+          --head-bg: #1f425b; --head-fg: #ffffff; --head-accent: #4fd3ea; --btn-bg: #ffffff; --btn-fg: #1f425b;
+          --radius: 12px; --done-bg: #ecf8fb; --check-bg: #f0f0f3; }
+  body { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; }
+  h1, h2, h3, .proof-card .n, .fact .v { font-family: Barlow, "Segoe UI", Arial, sans-serif; font-weight: 700; letter-spacing: 0; }
+  h1 { font-size: 38px; line-height: 1.14; } h2 { font-size: 27px; color: #2d2d2d; }
+  .cta { border-radius: 12px; font-weight: 600; font-family: Barlow, "Segoe UI", Arial, sans-serif; }
+  .cta.ghost { background: transparent; color: #ffffff; border-color: #ffffff; }
+  .note { border-left-color: #0cc0df; } .proof-card { border-top-color: #0cc0df; }
+  .tag { background: var(--accent-soft); color: var(--accent); }
+  .tag.hyp { background: #eaeaee; color: var(--ink); }
+  @media (max-width: 520px) { h1 { font-size: 31px; } }
+  @media print { body { font-size: 9.5px; } h1 { font-size: 19px; } h2 { font-size: 13px; } }
+</style>
+</head>
+
+<body>
+<main>
+<header class="band hero">
+<div class="eyebrow">FASST · Head of CSM</div>
+<h1>Mes 100 premiers jours : sécuriser les renouvellements, <em>développer chaque compte</em></h1>
+<div class="hero-cols short">
+<div class="hero-text">
+<p class="lede">L'IA et les agents transforment aussi le Customer Success. Il faut adapter à la fois le métier (processus écrits, rôles clairs, contrôle humain) et la technique (connaissances et données lisibles par les équipes et par l'IA). <br><br>J'ai créé un health score et un processus d'expansion avec les ventes, suivi le NRR et relié des primes aux objectifs. C'est sur cette expérience que je m'appuierai pour créer votre fonction Customer Success.</p>
+<p class="byline">Thomas Bousseau · thomas.bousseau@gmail.com · <a href="https://www.linkedin.com/in/thomasbousseau/">LinkedIn</a> · Novembre 2026</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-fasst-haut" data-goatcounter-title="FASST : rendez-vous (haut)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-fasst-haut" data-goatcounter-title="FASST : CV (haut)">Voir mon CV</a>
+</div>
+<section class="video">
+<div class="video-frame portrait" id="video-fasst">
+<button type="button" class="video-play" aria-label="Lancer la vidéo" data-goatcounter-click="video-fasst" data-goatcounter-title="FASST : vidéo lancée"
+ onclick="var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/Bm9sSIuC_VQ?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='Vidéo de Thomas Bousseau';this.parentNode.replaceChildren(f);">
+<img src="https://i.ytimg.com/vi/Bm9sSIuC_VQ/maxresdefault.jpg" alt="Vidéo de Thomas Bousseau pour FASST" loading="lazy" onload="if(this.naturalWidth&lt;200){if(!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.35)';this.src='https://i.ytimg.com/vi/Bm9sSIuC_VQ/hqdefault.jpg'}}" onerror="if(!this.dataset.f){this.dataset.f=1;this.style.transform='scale(1.35)';this.src='https://i.ytimg.com/vi/Bm9sSIuC_VQ/hqdefault.jpg'}">
+<span class="video-icon" aria-hidden="true">▶</span>
+</button>
+</div>
+<p class="video-cap">Mon plan en une minute. <span class="print-only">Vidéo : https://youtu.be/Bm9sSIuC_VQ</span></p>
+</section>
+</div>
+</header>
+
+<p class="note"><strong>Avant de lire.</strong> Cette analyse repose sur des informations publiques : elle est incomplète, et je serais ravi d'en savoir plus pour la rendre plus précise.</p>
+
+
+<h2>Ma lecture de FASST</h2>
+<p class="legend"><span class="tag">public</span> information publiée ·
+<span class="tag hyp">mon hypothèse</span> à confirmer avec vous.</p>
+<div class="grid">
+<div class="card fact"><div class="k">L'enjeu</div><div class="v">Protéger un revenu porté par quelques grands comptes, puis développer les deux marques, en créant la fonction Customer Success</div><span class="tag">public</span></div><div class="card fact"><div class="k">Ce que vous dites</div><div class="v">Le renouvellement, les playbooks et le pilotage du GRR et du NRR sont à construire. Et selon votre directeur général, les acquisitions de 2025 ouvrent des ventes croisées</div><span class="tag">public</span></div><div class="card fact"><div class="k">Mon hypothèse</div><div class="v">Le renouvellement se joue bien avant l'échéance. Pour agir à temps et développer chaque compte, il faut des playbooks clairs et une connaissance client fiable, que les équipes et des agents peuvent exploiter</div><span class="tag hyp">mon hypothèse</span></div>
+</div>
+
+<h2>Le plan en trois chantiers</h2>
+<p class="legend">Cliquez sur un chantier pour voir le détail, phase par phase.</p>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-fasst-1" data-goatcounter-title="FASST : chantier 1"><span class="ws-num">Chantier 1</span><h3>Sécuriser les renouvellements et développer chaque compte</h3><p>Agir bien avant l'échéance, puis proposer le bon module, la bonne extension ou la seconde marque.</p><p class="d100"><b>Au jour 100 :</b> un plan pour chaque compte clé, un processus lancé au moins six mois avant l'échéance et des opportunités qualifiées pour construire la trajectoire vers 600 K€.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les échéances, le revenu, les décideurs et les risques de chaque compte ; les départs déjà décidés, à suivre à part.</li><li>L'usage, la valeur obtenue et les raisons des départs ou des baisses.</li><li>Les besoins non couverts et les liens utiles entre les deux marques.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Rencontrer les comptes clés avec les équipes en place ; traiter d'abord les échéances à moins de six mois et recenser les opportunités.</li><li><b>Jours 31-60</b> Tester le processus de renouvellement ; lancer une revue mensuelle des comptes clés avec les ventes et les premières propositions.</li><li><b>Jours 61-100</b> Étendre le processus aux autres comptes clés ; suivre les opportunités jusqu'à la signature et établir une prévision réaliste.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les comptes prioritaires, et le partage des signatures avec les ventes.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-fasst-2" data-goatcounter-title="FASST : chantier 2"><span class="ws-num">Chantier 2</span><h3>Construire les playbooks et intégrer des agents</h3><p>Des playbooks et une connaissance client fiables, lisibles par l'équipe et par l'IA. Des agents aident, contrôlent et préparent une partie du travail ; l'équipe garde la relation et les décisions.</p><p class="d100"><b>Au jour 100 :</b> les playbooks prioritaires (renouvellement, anti-churn, expansion) écrits en fichiers .md, une fiche fiable par compte clé et les premiers agents testés, chacun avec un responsable et des critères de qualité.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Les bonnes pratiques à transformer en playbooks : signaux, actions, responsables, délais et ce qui reste dans la tête des équipes.</li><li>Les données sur les contrats, l'usage, les tickets et la satisfaction : définition, source, fiabilité, droits d'accès.</li><li>Les tâches à automatiser sans agent, celles où un agent peut aider et les décisions à garder humaines.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Choisir avec les équipes les premiers playbooks à écrire ; recenser les données utiles et fixer les règles de confidentialité.</li><li><b>Jours 31-60</b> Écrire en .md et tester les playbooks renouvellement et anti-churn ; créer la fiche compte et calculer le health score avec des règles fixes, sans agent.</li><li><b>Jours 61-100</b> Ajouter le playbook expansion et améliorer les premiers ; tester un agent qui explique les signaux et un autre qui prépare les revues client. L'équipe valide, puis on étend, corrige ou arrête.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les playbooks prioritaires, l'hébergement, les droits d'accès, la confidentialité des données de chaque client et ce qu'un agent peut faire.</div></div>
+</details>
+<details class="ws">
+<summary class="ws-head" data-goatcounter-click="detail-fasst-3" data-goatcounter-title="FASST : chantier 3"><span class="ws-num">Chantier 3</span><h3>Piloter la rétention, recruter et faire grandir l'équipe</h3><p>Des indicateurs partagés pour agir à temps, puis une équipe à recruter, à former et à faire progresser.</p><p class="d100"><b>Au jour 100 :</b> un suivi du GRR et du NRR, un health score et une segmentation testés, et un recrutement du premier CSM prêt à lancer, avec son parcours d'intégration.</p><span class="ws-toggle" data-closed="Voir le détail ▾" data-open="Replier ▴"></span></summary>
+<div class="ws-cols two">
+<div><div class="label">Ce que je regarderai</div><ul><li>Le GRR et le NRR de départ : définitions, périmètre et fiabilité.</li><li>Le niveau de service et les revues d'affaires adaptés à chaque segment.</li><li>La charge à confier au premier CSM, les compétences à recruter et les rôles avec les autres équipes.</li></ul></div>
+<div><div class="label">Ce que je ferai</div><ul class="phased"><li><b>Jours 1-30</b> Définir le GRR et le NRR avec la finance et les ventes et mesurer le point de départ ; évaluer les besoins de recrutement.</li><li><b>Jours 31-60</b> Tester la segmentation, le health score et les revues d'affaires ; définir le profil du premier CSM et les critères d'entretien.</li><li><b>Jours 61-100</b> Lancer le recrutement dès que le budget est validé ; préparer l'intégration et la formation ; présenter le bilan et une feuille de route à 12 mois.</li></ul></div>
+</div>
+<div class="ws-foot one"><div class="check"><span>À valider avec vous</span>Les critères du health score, le budget et le calendrier des recrutements prévus en 2027 et 2028.</div></div>
+</details>
+
+<h2>Ce que j'ai déjà fait, au plus près de vos missions</h2>
+<div class="proofs"><div class="proof-card"><div class="proof-mission">Anticiper les risques</div><div class="n">4 critères</div><div class="w">dans le health score que j'ai créé</div><div class="c">Usage, performance, relation et satisfaction, avec une action prévue selon le score</div><div class="x">Golden Bees (média, sans abonnement) : churn de 60 % à 49 % en 12 mois</div></div><div class="proof-card"><div class="proof-mission">Développer les comptes</div><div class="n">&gt; 50 K€</div><div class="w">les comptes revus chaque mois avec les ventes et le CSO</div><div class="c">Processus d'expansion : besoins par secteur et par taille, signaux d'usage, puis proposition adaptée</div><div class="x">Des comités de direction clients, avec plusieurs interlocuteurs stratégiques</div></div><div class="proof-card"><div class="proof-mission">Utiliser l'IA pour les comptes</div><div class="n">−80 %</div><div class="w">de temps de préparation des bilans clients des CSM</div><div class="c">Groupe Figaro : brief client, stats produits, infos marché, agent IA et Gamma, orchestrés sur n8n</div><div class="x">Aussi : un chat connecté aux bases de données de l'entreprise</div></div><div class="proof-card"><div class="proof-mission">Faire grandir une équipe</div><div class="n">15</div><div class="w">experts dans le département que je dirigeais</div><div class="c">Golden Bees : management intermédiaire structuré et cadre de performance</div><div class="x">Au Groupe Figaro : 13 personnes ; NRR suivi, avec des primes en partie liées à cet indicateur</div></div></div>
+<p class="franchise"><strong>En toute franchise :</strong> je ne viens pas de l'assurance, et mon terrain d'origine est la rétention. Pour l'expansion, j'apporte le processus que j'ai mis en place avec les ventes et l'habitude d'échanger avec plusieurs décideurs chez un même client.</p>
+
+<h2>Ce que je ne sais pas encore</h2>
+<div class="card">
+<ul>
+<li>Quels grands comptes arrivent à échéance dans les 12 prochains mois, et lesquels vous semblent à risque ?</li>
+<li>Quelles données et connaissances sur vos clients sont déjà fiables et accessibles aux équipes ?</li>
+<li>Comment se répartiront le renouvellement et l'expansion entre le Customer Success et les ventes ?</li>
+</ul>
+</div>
+
+<div class="card cta-block" style="margin-top:24px">
+<h3>Confrontons ce plan à votre réalité</h3>
+<p>Vingt minutes suffisent pour me dire où je vois juste et où je me trompe.</p>
+<a class="cta" href="https://calendar.app.google/NYQLfD6jTTK2rtkw7" target="_blank" rel="noopener" data-goatcounter-click="book-meeting-fasst-bas" data-goatcounter-title="FASST : rendez-vous (bas)">Réserver un créneau dans mon agenda</a><a class="cta ghost" href="CV_Thomas_Bousseau.pdf" target="_blank" rel="noopener" data-goatcounter-click="cv-fasst-bas" data-goatcounter-title="FASST : CV (bas)">Voir mon CV</a>
+</div>
+
+<footer>
+<p>Thomas Bousseau · thomas.bousseau@gmail.com</p>
+<p class="sources">Sources publiques consultées le 30 novembre 2026 : offre FASST · <a href="https://fasst.io/">fasst.io</a> · <a href="https://fasst.io/qui-sommes-nous/groupe-fasst">groupe</a> · <a href="https://fasst.io/blog/communique-de-presse-fasst-upsideo">communiqué FASST et Upsideo</a> · <a href="https://lehub.bpifrance.fr/fasst-16-mois-apres-la-serie-b-ou-en-est-linsurtech-qui-digitalise-le-secteur-de-lassurance/">entretien du directeur général, Bpifrance Le Hub, avril 2026</a></p>
+</footer>
+</main>
+<script>window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});</script>
+</body>
+</html>
